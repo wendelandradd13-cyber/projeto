@@ -79,7 +79,7 @@ using(var scope=app.Services.CreateScope()) {
  var adminEmail=builder.Configuration["Seed:AdminEmail"];
  var adminPassword=builder.Configuration["Seed:AdminPassword"];
  if(!string.IsNullOrWhiteSpace(adminEmail) && !string.IsNullOrWhiteSpace(adminPassword) && !await db.Accounts.AnyAsync(x=>x.Role=="admin")) {
-  if(adminPassword.Length<12) throw new InvalidOperationException("Senha inicial da equipe deve ter pelo menos 12 caracteres.");
+  if(adminPassword.Length<6) throw new InvalidOperationException("Senha inicial da equipe deve ter pelo menos 6 caracteres.");
   var admin=new Account{Name="Equipe",Email=adminEmail.Trim().ToLowerInvariant(),Role="admin"};
   admin.PasswordHash=scope.ServiceProvider.GetRequiredService<PasswordHasher<Account>>().HashPassword(admin,adminPassword);
   db.Accounts.Add(admin); await db.SaveChangesAsync();

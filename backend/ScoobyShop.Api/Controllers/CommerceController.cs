@@ -7,15 +7,26 @@ namespace ScoobyShop.Api.Controllers;
 public class CommerceController(ShopDb db):ControllerBase {
  int UserId=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
  [AllowAnonymous,HttpGet("produtos")] public Task<List<Product>> Products()=>db.Products.OrderBy(p=>p.Id).ToListAsync();
+ [Authorize(Roles="admin"),HttpPost("produtos")]
+ public async Task<IActionResult> CreateProduct(ProductCreateRequest r) {
+  var p=new Product{Name=r.Name.Trim(),Category=r.Category.Trim(),Image=r.Image.Trim(),PriceCents=r.PriceCents,Stock=r.Stock};
+  db.Products.Add(p);
+  try{await db.SaveChangesAsync();}catch(DbUpdateException){return Conflict(new{message="Já existe um produto com esse nome."});}
+  return Ok(p);
+ }
  [Authorize(Roles="admin"),HttpPut("produtos/{id:int}")]
  public async Task<IActionResult> UpdateProduct(int id,ProductRequest r) {
   var p=await db.Products.FindAsync(id);if(p==null)return NotFound();
   if(p.Version!=r.Version)return Conflict(new{message="Produto alterado. Atualize a tela."});
-  p.PriceCents=r.PriceCents;p.Stock=r.Stock;p.Version++;
+  p.PriceCents=r.PriceCents;p.Stock=r.Stock;p.Image=r.Image.Trim();p.Version++;
   try{await db.SaveChangesAsync();}catch(DbUpdateConcurrencyException){return Conflict();}
   return Ok(p);
  }
+ [Authorize(Roles="admin"),HttpDelete("produtos/{id:int}")]
+ public async Task<IActionResult> DeleteProduct(int id) { var p=await db.Products.FindAsync(id); if(p==null)return NotFound(); if(await db.Orders.AnyAsync(o=>o.Items.Any(i=>i.ProductId==id)))return Conflict(new{message="Não é possível excluir um produto que já foi vendido."}); db.Products.Remove(p); await db.SaveChangesAsync(); return NoContent(); }
  [HttpGet("pedidos")] public Task<List<Order>> Orders()=>db.Orders.Where(o=>User.IsInRole("admin")||o.OwnerId==UserId).Include(o=>o.Items).OrderByDescending(o=>o.CreatedAt).ToListAsync();
+ [HttpPost("pedidos/{id:int}/cancelamento")]
+ public async Task<IActionResult> CancelOrder(int id) { var o=await db.Orders.Include(x=>x.Items).SingleOrDefaultAsync(x=>x.Id==id&&(User.IsInRole("admin")||x.OwnerId==UserId)); if(o==null)return NotFound(); if(o.Status.StartsWith("Cancelado"))return BadRequest(new{message="Este pedido já foi cancelado."}); o.Status="Cancelado pelo cliente"; foreach(var i in o.Items){var p=await db.Products.FindAsync(i.ProductId);if(p!=null){p.Stock+=i.Quantity;p.Version++;}} await db.SaveChangesAsync(); return Ok(o); }
  [HttpPost("pedidos")] public async Task<IActionResult> Place(OrderRequest r) {
   var previous=await db.Orders.Include(o=>o.Items).SingleOrDefaultAsync(o=>o.OwnerId==UserId&&o.RequestId==r.RequestId);
   if(previous!=null)return Ok(previous);

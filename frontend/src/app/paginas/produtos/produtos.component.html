@@ -24,6 +24,14 @@
     </button>
   </header>
 
+  @if(isAdmin && gerenciar){
+    <section class="admin-catalogo">
+      <div><span class="admin-kicker">PAINEL ADMINISTRATIVO</span><h2>Gerenciar produtos</h2><p>Adicione produtos com imagem ou altere preço e estoque diretamente no catálogo.</p></div>
+      <form class="admin-add" (ngSubmit)="adicionarProduto"><input name="name" [(ngModel)]="novoProduto.name" placeholder="Nome do produto" required><input name="category" [(ngModel)]="novoProduto.category" placeholder="Categoria" required><input name="image" [(ngModel)]="novoProduto.image" placeholder="URL da imagem"><input type="number" name="priceCents" [(ngModel)]="novoProduto.priceCents" min="1" placeholder="Preço em centavos" required><input type="number" name="stock" [(ngModel)]="novoProduto.stock" min="0" max="100000" placeholder="Estoque máximo" required><button type="submit">Adicionar produto</button></form>
+      <div class="admin-list">@for(p of produtos;track p.id){<form (ngSubmit)="salvarProduto(p)" class="admin-row"><strong>{{p.nome}}</strong><label>Imagem<input type="text" [(ngModel)]="p.imagem" name="image{{p.id}}" placeholder="/imagem.png"></label><label>Preço<input type="number" [(ngModel)]="p.preco" name="price{{p.id}}" min="0.01" step="0.01"></label><label>Estoque<input type="number" [(ngModel)]="p.stock" name="stock{{p.id}}" min="0" max="100000"></label><button type="submit">Salvar</button><button type="button" class="botao-excluir" (click)="excluirProduto(p)">Excluir</button></form>}</div>
+    </section>
+  }
+
   <!-- FILTROS -->
   <div class="filtros">
     <input
@@ -65,6 +73,9 @@
         <strong class="produto-preco">
           {{ produto.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
         </strong>
+        <span class="produto-estoque" [class.estoque-baixo]="produto.stock > 0 && produto.stock <= 5" [class.estoque-esgotado]="produto.stock === 0">{{produto.stock === 0 ? 'Esgotado' : produto.stock + ' disponíveis'}}</span>
+        @if(isAdmin){<div class="card-admin-actions"><button type="button" (click)="editarNoCard(produto)">Editar</button><button type="button" class="botao-excluir" (click)="excluirProduto(produto)">Excluir</button></div>}
+        @if(isAdmin && produtoEditando?.id === produto.id){<form class="edicao-card" (ngSubmit)="salvarProduto(produto)"><input type="text" [(ngModel)]="produto.imagem" name="imagem{{produto.id}}" placeholder="URL da imagem"><input type="number" [(ngModel)]="produto.preco" name="preco{{produto.id}}" min="0.01" step="0.01"><input type="number" [(ngModel)]="produto.stock" name="estoque{{produto.id}}" min="0" max="100000"><div class="edicao-acoes"><button type="submit">Salvar</button><button type="button" class="botao-cancelar" (click)="cancelarEdicao()">Cancelar</button></div></form>}
 
         <!-- SELETOR DE QUANTIDADE -->
         <div class="seletor-quantidade">
@@ -92,6 +103,7 @@
         <!-- ADICIONAR AO CARRINHO -->
         <button
           class="botao-adicionar"
+          [disabled]="produto.stock === 0"
           (click)="adicionarAoCarrinho(produto.nome, produto.preco)"
         >
           🛒 Adicionar ao carrinho

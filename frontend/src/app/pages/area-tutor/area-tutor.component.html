@@ -1,5 +1,5 @@
 <div class="portal">
- <header><a routerLink="/" class="brand">Scooby<span>Shop</span> 🐾</a><nav aria-label="Navegação principal"><a routerLink="/produtos">Produtos</a><a routerLink="/servicos">Serviços</a><button class="secondary" (click)="logout()">Sair</button></nav></header>
+ <header><a routerLink="/" class="brand">Scooby<span>Shop</span> 🐾</a><nav aria-label="Navegação principal"><a routerLink="/">Início</a><a routerLink="/produtos">Produtos</a><a routerLink="/servicos">Serviços</a><button class="secondary" (click)="logout()">Sair</button></nav></header>
  <main>
   <div class="title"><div><p class="eyebrow">{{staff?'PAINEL DA EQUIPE':'ÁREA DO TUTOR'}}</p><h1>{{staff?'Cada cuidado, registrado.':'Seu pet em boas mãos.'}}</h1><p>{{staff?'Organize os atendimentos e mantenha os tutores informados.':'Acompanhe o atendimento, veja as fotos e converse com a equipe.'}}</p></div><span class="live" role="status">● {{connection}}</span></div>
   @if(error){<div class="error" role="alert">{{error}} <button class="secondary" (click)="error='';refresh()">Atualizar</button></div>}
@@ -51,10 +51,10 @@
     }@else{<div class="card empty"><span>🐾</span><h2>Acompanhe cada cuidado</h2><p>Selecione um atendimento para ver as etapas, fotos e mensagens.</p></div>}
    </section>
   </div>
- <section class="card"><h2>{{staff?'Pedidos da loja':'Meus pedidos'}}</h2>
- @for(o of orders;track o.id){<details class="mb-3"><summary>Pedido #{{o.id}} · {{o.totalCents/100 | currency:'BRL'}} · {{o.status}}</summary><p>{{o.createdAt | date:'dd/MM/yyyy HH:mm':'-0300'}}</p>@for(i of o.items;track i.id){<p>{{i.quantity}} × {{i.name}}</p>}</details>}@empty{<p>Nenhum pedido registrado.</p>}
+ <section class="card orders-card" style="margin-top:24px"><h2>{{staff?'Pedidos da loja':'Meus pedidos'}}</h2>
+ @for(o of orders;track o.id){<details class="mb-3"><summary>Pedido #{{o.id}} · {{o.totalCents/100 | currency:'BRL'}} · {{o.status}}</summary><p>{{o.createdAt | date:'dd/MM/yyyy HH:mm':'-0300'}}</p>@for(i of o.items;track i.id){<p>{{i.quantity}} × {{i.name}}</p>}@if(!o.status.startsWith('Cancelado')){<button type="button" class="secondary" (click)="cancelOrder(o)">Cancelar pedido</button>}</details>}@empty{<p>Nenhum pedido registrado.</p>}
  </section>
- @if(staff){<section class="card"><h2>Estoque e preços</h2><p>Preços informados em centavos. Exemplo: 2990 = R$ 29,90.</p>
+ @if(false){<section class="card"><h2>Estoque e preços</h2><p>Preços informados em centavos. Exemplo: 2990 = R$ 29,90.</p>
  <details><summary>Editar catálogo</summary>@for(p of products;track p.id){<form (ngSubmit)="saveProduct(p)" class="pet"><strong>{{p.name}}</strong><label>Preço (centavos)<input type="number" name="price" [(ngModel)]="p.priceCents" min="1" max="10000000" required></label><label>Estoque<input type="number" name="stock" [(ngModel)]="p.stock" min="0" max="100000" required></label><button [disabled]="busy">Salvar</button></form>}</details></section>}
  <section class="card"><details><summary>Segurança da conta</summary><form (ngSubmit)="changePassword()"><label>Senha atual<input type="password" autocomplete="current-password" name="currentPassword" [(ngModel)]="currentPassword" required maxlength="128"></label><label>Nova senha<input type="password" autocomplete="new-password" name="newPassword" [(ngModel)]="newPassword" required minlength="10" maxlength="128"></label><button [disabled]="busy||newPassword.length<10||!currentPassword">Alterar senha e sair</button></form></details></section>
  </main>

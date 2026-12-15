@@ -6,7 +6,7 @@ import { AuthService } from '../../componentes/services/auth.service';
 template:`
  <main class="container py-5" style="max-width:560px"><a routerLink="/login">← Voltar ao login</a><h1 class="mt-4">Recuperar acesso</h1>
  @if(message){<p role="status">{{message}}</p>}@if(error){<p role="alert">{{error}}</p>}
- <form (ngSubmit)="submit()">@if(token){<label class="d-block">Nova senha<input class="form-control my-2" type="password" name="password" [(ngModel)]="password" minlength="10" maxlength="128" autocomplete="new-password" required></label><p>Use pelo menos 10 caracteres.</p>}
+ <form (ngSubmit)="submit()">@if(token){<label class="d-block">Nova senha<input class="form-control my-2" type="password" name="password" [(ngModel)]="password" minlength="6" maxlength="128" autocomplete="new-password" required></label><p>Use pelo menos 6 caracteres.</p>}
  @else{<label class="d-block">E-mail cadastrado<input class="form-control my-2" type="email" name="email" [(ngModel)]="email" required></label>}
  <button class="btn btn-success" [disabled]="busy">{{token?'Salvar nova senha':'Enviar instruções'}}</button></form></main>`})
 export class RecoveryComponent {

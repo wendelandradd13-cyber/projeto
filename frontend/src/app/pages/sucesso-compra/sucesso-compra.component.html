@@ -1,14 +1,13 @@
 <div class="sucesso-wrapper">
   <div class="sucesso-card">
-    <div class="icon-sucesso">🎉 🚐</div>
-    <h2>Máquina do Mistério 🛒</h2>
+    <h2>Resumo do pedido</h2>
     
     @if (compraFinalizada) {
       <h3>Pedido #{{pedidoId}} registrado!</h3>
       <p>Pagamento e retirada na loja. Nenhuma cobrança online foi realizada.</p>
     } @else {
-      <h3>Seu Carrinho de Investigações</h3>
-      <p>Confira os itens que você separou para a próxima missão!</p>
+      <h3>Confira seu carrinho</h3>
+      <p>Revise os itens antes de confirmar o pedido para retirada.</p>
     }
 
     <hr>
@@ -18,11 +17,11 @@
     <div class="lista-itens">
       @for (item of produtosComprados; track item.id) {
         <div class="item-linha">
-          <span>🐾 {{ item.quantidade || 1 }} × {{ item.nome }}</span>
+          <span>{{ item.quantidade || 1 }} × {{ item.nome }}</span>
           <div class="item-acoes">
             <strong>R$ {{ item.preco.toFixed(2) }}</strong>
             @if (!compraFinalizada) {
-              <button class="btn-remover-item" (click)="removerItem(item.id)" title="Remover item">🗑️</button>
+              <button class="btn-remover-item" (click)="removerItem(item.id)" title="Remover item">Remover</button>
             }
           </div>
         </div>

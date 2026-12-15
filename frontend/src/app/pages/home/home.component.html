@@ -16,7 +16,7 @@
 
     <div class="auth-links">
       @if(authService.isAuthenticated){
-        <a [routerLink]="authService.isAdmin?'/funcionario':'/area-tutor'">Minha área</a>
+        <a [routerLink]="authService.isAdmin?'/funcionario':'/area-tutor'">{{authService.isAdmin?'Painel da equipe':'Área do cliente'}}</a>
         <button type="button" class="btn-login" (click)="logout()">Sair</button>
       } @else {
       <button type="button" class="btn-login"

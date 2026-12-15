@@ -26,7 +26,7 @@ export class ProdutosComponent implements OnDestroy {
   private router = inject(Router);
   private auth=inject(AuthService);
   erro='';
-  async carregarProdutos(){try{const products=await this.auth.request<{id:number;name:string;priceCents:number;image:string;category:string;stock:number}[]>('/produtos');this.produtos=products.map(p=>({nome:p.name,preco:p.priceCents/100,imagem:p.image,categoria:p.category}));this.erro='';}catch(e){this.erro=(e as Error).message;}}
+  async carregarProdutos(){try{const products=await this.auth.request<{id:number;name:string;priceCents:number;image:string;category:string;stock:number;version:number}[]>('/produtos');this.produtos=products.map(p=>({id:p.id,nome:p.name,preco:p.priceCents/100,imagem:p.image,categoria:p.category,stock:p.stock,version:p.version}));this.erro='';}catch(e){this.erro=(e as Error).message;}}
   private carrinhoSubscription!: Subscription;
 
   // CONTROLE DO CARRINHO
@@ -37,7 +37,17 @@ export class ProdutosComponent implements OnDestroy {
   quantidades: { [nome: string]: number } = {};
 
   // LISTA DE PRODUTOS
-  produtos:{nome:string;preco:number;imagem:string;categoria:string}[]=[];
+  produtos:{id:number;nome:string;preco:number;imagem:string;categoria:string;stock:number;version:number}[]=[];
+  novoProduto={name:'',category:'',image:'',priceCents:0,stock:0};
+  gerenciar=false;
+  produtoEditando:typeof this.produtos[number]|null=null;
+  private produtoBackup:typeof this.produtos[number]|null=null;
+  get isAdmin(){return this.auth.isAdmin;}
+  async salvarProduto(p:typeof this.produtos[number]){try{await this.auth.request('/produtos/'+p.id,{method:'PUT',body:JSON.stringify({priceCents:Math.round(p.preco*100),stock:p.stock,image:p.imagem,version:p.version})});await this.carregarProdutos();}catch(e){this.erro=(e as Error).message;}}
+  async adicionarProduto(){const p=this.novoProduto;if(!p.name.trim()||!p.category.trim()||p.priceCents<1||p.stock<0)return;try{await this.auth.request('/produtos',{method:'POST',body:JSON.stringify(p)});this.novoProduto={name:'',category:'',image:'',priceCents:0,stock:0};await this.carregarProdutos();}catch(e){this.erro=(e as Error).message;}}
+  async excluirProduto(p:typeof this.produtos[number]){if(!window.confirm('Excluir '+p.nome+'?'))return;try{await this.auth.request('/produtos/'+p.id,{method:'DELETE'});await this.carregarProdutos();}catch(e){this.erro=(e as Error).message;}}
+  editarNoCard(p:typeof this.produtos[number]){this.produtoBackup={...p};this.produtoEditando=p;}
+  cancelarEdicao(){if(this.produtoEditando&&this.produtoBackup)Object.assign(this.produtoEditando,this.produtoBackup);this.produtoEditando=null;this.produtoBackup=null;}
 
   // FILTROS
   termoPesquisa = '';

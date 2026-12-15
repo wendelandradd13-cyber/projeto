@@ -15,7 +15,7 @@ interface Appointment {
  photos:{id:number;stage:number;caption:string;at:string}[];
 }
 @Component({selector:'app-area-tutor',standalone:true,imports:[CommonModule,FormsModule,RouterLink],
- templateUrl:'./area-tutor.component.html',changeDetection: ChangeDetectionStrategy.Eager,
+ styles:[`header nav{display:flex;align-items:center;gap:8px;padding:7px 9px;background:#fff;border:1px solid #dfe6dd;border-radius:999px;box-shadow:0 5px 16px rgba(36,87,71,.08)}header nav a{padding:9px 14px;border-radius:999px;color:#245747;font-weight:700;text-decoration:none;transition:.2s ease}header nav a:hover{color:#fff;background:#245747}header nav button{margin-left:4px}`], templateUrl:'./area-tutor.component.html',changeDetection: ChangeDetectionStrategy.Eager,
 styleUrl:'./area-tutor.component.css'})
 export class AreaTutorComponent implements OnInit,OnDestroy {
  auth=inject(AuthService);private router=inject(Router);
@@ -27,7 +27,8 @@ export class AreaTutorComponent implements OnInit,OnDestroy {
  rescheduleSlot='';
  currentPassword='';newPassword='';
  orders:{id:number;status:string;createdAt:string;totalCents:number;items:{id:number;name:string;quantity:number}[]}[]=[];
- products:{id:number;name:string;stock:number;priceCents:number;version:number}[]=[];
+ products:{id:number;name:string;category:string;image:string;stock:number;priceCents:number;version:number}[]=[];
+ newProduct={name:'',category:'',image:'',priceCents:0,stock:0};
  private destroyed=false;private selectionVersion=0;
  stages=['Agendado','Chegada','Avaliação','Banho','Secagem','Tosa','Finalização','Pronto para retirada'];
  get staff(){return this.auth.isAdmin;}
@@ -108,8 +109,10 @@ export class AreaTutorComponent implements OnInit,OnDestroy {
  logout(){this.auth.logout();void this.router.navigate(['/']);}
  changePassword(){void this.act(async()=>{await this.auth.request('/auth/password',{method:'PUT',body:JSON.stringify({currentPassword:this.currentPassword,password:this.newPassword})});this.logout();},'Senha alterada. Entre novamente.');}
  cancel(){const a=this.selected;if(a&&window.confirm('Cancelar o agendamento de '+a.pet.name+'?'))void this.act(()=>this.auth.request('/atendimentos/'+a.id+'/cancelamento',{method:'POST',body:JSON.stringify({version:a.version})}),'Agendamento cancelado.');}
+ cancelOrder(o:typeof this.orders[number]){if(window.confirm('Cancelar o pedido #'+o.id+'?'))void this.act(()=>this.auth.request('/pedidos/'+o.id+'/cancelamento',{method:'POST'}),'Pedido cancelado.');}
  reschedule(){const a=this.selected;if(a&&this.rescheduleSlot)void this.act(async()=>{await this.auth.request('/atendimentos/'+a.id+'/horario',{method:'PUT',body:JSON.stringify({scheduledAt:this.rescheduleSlot,version:a.version})});this.rescheduleSlot='';},'Horário alterado.');}
  saveProduct(p:typeof this.products[number]){void this.act(async()=>{await this.auth.request('/produtos/'+p.id,{method:'PUT',body:JSON.stringify({priceCents:+p.priceCents,stock:+p.stock,version:p.version})});this.products=await this.auth.request('/produtos');},'Produto atualizado.');}
+ addProduct(){const p=this.newProduct;if(!p.name.trim()||!p.category.trim()||p.priceCents<1||p.stock<0)return;void this.act(async()=>{await this.auth.request('/produtos',{method:'POST',body:JSON.stringify({...p,priceCents:+p.priceCents,stock:+p.stock})});this.newProduct={name:'',category:'',image:'',priceCents:0,stock:0};this.products=await this.auth.request('/produtos');},'Produto adicionado.');}
  private releasePhotos(){Object.values(this.photoUrls).forEach(u=>URL.revokeObjectURL(u));this.photoUrls={};}
  ngOnDestroy(){this.destroyed=true;clearInterval(this.timer);void this.hub?.stop();this.releasePhotos();}
 }

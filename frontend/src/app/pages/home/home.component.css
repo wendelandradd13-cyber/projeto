@@ -55,6 +55,24 @@
   color: #D98245;
 }
 
+.auth-links a[routerLink] {
+  color: #164E40;
+  background: #F7F3EA;
+  border-radius: 999px;
+  padding: 11px 18px;
+  margin-right: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.auth-links a[routerLink]:hover {
+  color: #fff;
+  background: #D98245;
+  transform: translateY(-2px);
+}
+
 .auth-links {
   display: flex;
   align-items: center;
@@ -590,6 +608,7 @@
   box-shadow: 0 8px 20px rgba(22, 78, 64, 0.15);
 }
 
-.auth-links>a{color:white;text-decoration:underline;}
+.auth-links>a{display:inline-flex;align-items:center;color:#164E40;background:#F7F3EA;border:2px solid #F7F3EA;border-radius:999px;padding:10px 18px;margin-right:12px;font-size:14px;font-weight:700;text-decoration:none;transition:.2s ease;}
+.auth-links>a:hover{color:#fff;background:#D98245;border-color:#D98245;transform:translateY(-2px);}
 
 

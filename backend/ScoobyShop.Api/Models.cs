@@ -81,7 +81,7 @@ public class ShopDb(DbContextOptions<ShopDb> options) : DbContext(options) {
      v=>v.ToUniversalTime(),v=>DateTime.SpecifyKind(v,DateTimeKind.Utc)));
  }
 }
-public record RegisterRequest([Required,MaxLength(100)] string Name, [Required,EmailAddress,MaxLength(200)] string Email, [Required,MinLength(10),MaxLength(128)] string Password, [Required,MaxLength(100)] string PetName);
+public record RegisterRequest([Required,MaxLength(100)] string Name, [Required,EmailAddress,MaxLength(200)] string Email, [Required,MinLength(6),MaxLength(128)] string Password, [Required,MaxLength(100)] string PetName);
 public record LoginRequest([Required] string Email,[Required] string Password);
 public record PetRequest([Required,MaxLength(100)] string Name,[MaxLength(1000)] string Notes);
 public record AppointmentRequest(int PetId,int ServiceId,DateTime ScheduledAt);
@@ -91,6 +91,6 @@ public record RatingRequest([Range(1,5)] int Rating);
 public record RescheduleRequest(DateTime ScheduledAt,int Version);
 public record VersionRequest(int Version);
 public record ForgotPasswordRequest([Required,EmailAddress,MaxLength(200)] string Email);
-public record ResetPasswordRequest([Required,MaxLength(200)] string Token,[Required,MinLength(10),MaxLength(128)] string Password);
-public record ChangePasswordRequest([Required,MaxLength(128)] string CurrentPassword,[Required,MinLength(10),MaxLength(128)] string Password);
+public record ResetPasswordRequest([Required,MaxLength(200)] string Token,[Required,MinLength(6),MaxLength(128)] string Password);
+public record ChangePasswordRequest([Required,MaxLength(128)] string CurrentPassword,[Required,MinLength(6),MaxLength(128)] string Password);
 
