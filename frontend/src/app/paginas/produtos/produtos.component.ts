@@ -2,6 +2,7 @@
 import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { AuthService } from '../../componentes/services/auth.service';
 import { Subscription } from 'rxjs';
@@ -14,7 +15,7 @@ import {
 @Component({
   selector: 'app-produtos',
   standalone: true,
-  imports: [CurrencyPipe, FormsModule],
+  imports: [CurrencyPipe, FormsModule, RouterLink],
   templateUrl: './produtos.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './produtos.component.css'

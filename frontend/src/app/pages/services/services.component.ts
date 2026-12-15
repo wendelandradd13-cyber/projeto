@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../componentes/services/auth.service';
 @Component({selector:'app-services', standalone:true, imports:[CommonModule,RouterLink], changeDetection: ChangeDetectionStrategy.Eager,
- template: `
+ styles:[`.services-nav{display:flex;align-items:center;gap:12px;margin-bottom:32px;padding:10px 14px;width:fit-content;background:#fff;border:1px solid #e4e0d5;border-radius:999px;box-shadow:0 5px 16px rgba(36,87,71,.08)}.services-nav a{padding:9px 16px;color:#245747;border-radius:999px;font-weight:700;text-decoration:none;transition:all .2s ease}.services-nav a:hover{color:#fff;background:#245747;transform:translateY(-1px)}`], template: `
  <main class="container py-5">
- <a routerLink="/">← Voltar à loja</a><h1 class="mt-4">Cuidado com o seu pet, de perto</h1>
+ <nav class="services-nav" aria-label="Navegação principal"><a routerLink="/">Início</a><a routerLink="/produtos">Produtos</a><a routerLink="/servicos">Serviços</a></nav>
+ <h1 class="mt-4">Cuidado com o seu pet, de perto</h1>
  <p>Agende o atendimento e acompanhe cada etapa, com fotos e mensagens da equipe.</p>
  @if(error){<p role="alert">{{error}}</p><button (click)="load()">Tentar novamente</button>}
  @if(loading){<p role="status">Carregando serviços…</p>}

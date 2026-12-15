@@ -1,6 +1,10 @@
 
 <section class="catalogo">
-  <a href="/">← Voltar à loja</a>
+  <nav class="catalogo-nav" aria-label="Navegação principal">
+    <a routerLink="/">Início</a>
+    <a routerLink="/produtos">Produtos</a>
+    <a routerLink="/servicos">Serviços</a>
+  </nav>
   @if(erro){<p role="alert">{{erro}}</p><button (click)="carregarProdutos()">Tentar novamente</button>}
 
   <!-- CABEÇALHO -->
