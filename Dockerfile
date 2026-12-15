@@ -1,10 +1,10 @@
 FROM node:24-alpine AS frontend
 WORKDIR /src
-COPY package*.json ./
+COPY frontend/package*.json ./
 RUN npm ci
-COPY angular.json tsconfig*.json ./
-COPY src ./src
-COPY public ./public
+COPY frontend/angular.json frontend/tsconfig*.json frontend/proxy.conf.json ./
+COPY frontend/src ./src
+COPY frontend/public ./public
 RUN npm run build
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend
