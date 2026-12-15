@@ -1,0 +1,151 @@
+.carrinho-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.carrinho-lateral {
+  width: 420px;
+  max-width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: #F7F3EA;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.carrinho-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+}
+
+.carrinho-cabecalho h2 {
+  color: #164E40;
+}
+
+.carrinho-cabecalho button {
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #333A36;
+  cursor: pointer;
+}
+
+.carrinho-vazio {
+  text-align: center;
+  margin-top: 40px;
+  color: #666;
+}
+
+.carrinho-lista {
+  flex: 1;
+}
+
+.item-carrinho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.item-carrinho h3 {
+  color: #333A36;
+  font-size: 16px;
+}
+
+.item-carrinho p {
+  color: #666;
+}
+
+.item-carrinho strong {
+  color: #164E40;
+}
+
+.item-carrinho button {
+  background: none;
+  border: none;
+  color: #D98245;
+  cursor: pointer;
+}
+
+.carrinho-rodape {
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  margin-top: auto;
+  color: #164E40;
+  font-size: 17px;
+}
+
+.btn-carrinho {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 20px;
+  border: 2px solid #F7F3EA;
+  border-radius: 25px;
+
+  background-color: transparent;
+  color: #FFFFFF;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-carrinho:hover {
+  background-color: #F7F3EA;
+  color: #164E40;
+  transform: translateY(-2px);
+}
+
+.quantidade-carrinho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.quantidade-carrinho button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #164E40;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quantidade-carrinho button:hover:not(:disabled) {
+  background: #26735E;
+  transform: scale(1.05);
+}
+
+.quantidade-carrinho button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.quantidade-carrinho span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: bold;
+  color: #333A36;
+}

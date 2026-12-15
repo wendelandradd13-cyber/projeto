@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { Router } from '@angular/router';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
@@ -9,6 +9,7 @@ import { CarrinhoService } from '../../componentes/services/carrinho.service';
   selector: 'app-salsicha-cia',
   imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './salsicha-cia.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './salsicha-cia.component.css'
 })
 export class SalsichaCiaComponent {

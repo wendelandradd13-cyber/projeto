@@ -1,0 +1,36 @@
+@host = http://localhost:5080
+@token = COLE_AQUI_O_TOKEN_DO_LOGIN
+
+### Saúde
+GET {{host}}/health
+
+### Catálogo de serviços
+GET {{host}}/api/servicos
+
+### Cadastro (altere os dados)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{"name":"Tutor de teste","email":"teste@example.com","password":"TroqueEstaSenha123!","petName":"Scooby"}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"email":"teste@example.com","password":"TroqueEstaSenha123!"}
+
+### Pets do tutor
+GET {{host}}/api/pets
+Authorization: Bearer {{token}}
+
+### Agenda
+GET {{host}}/api/horarios
+Authorization: Bearer {{token}}
+
+### Atendimentos
+GET {{host}}/api/atendimentos
+Authorization: Bearer {{token}}
+
+### Pedidos
+GET {{host}}/api/pedidos
+Authorization: Bearer {{token}}

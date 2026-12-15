@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router'; // 1. Importamos o Router para redirecionar
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
@@ -9,6 +9,7 @@ import { CarrinhoService } from '../../componentes/services/carrinho.service'; /
   selector: 'app-biscoitos',
   imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './biscoitos.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './biscoitos.component.css'
 })
 export class BiscoitosComponent {

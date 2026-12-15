@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
@@ -8,6 +8,7 @@ import { AuthService } from '../services/auth.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './category-header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './category-header.component.css'
 })
 export class CategoryHeaderComponent {

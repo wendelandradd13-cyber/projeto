@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
@@ -9,6 +9,7 @@ import { CarrinhoService } from '../../componentes/services/carrinho.service';
   selector: 'app-maquina-misterio',
   imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './maquina-misterio.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './maquina-misterio.component.css'
 })
 export class MaquinaMisterioComponent {

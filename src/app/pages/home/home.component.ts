@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   Router,
   RouterLink,
@@ -36,11 +36,12 @@ type Produto =
     CadastroComponent
   ],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./home.component.css','./home-cart.css']
 })
 export class HomeComponent {
 
-  private authService = inject(AuthService);
+  authService = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private carrinhoService = inject(CarrinhoService);
@@ -196,18 +197,13 @@ export class HomeComponent {
   }
 
   logout(): void {
+    this.authService.logout();
     alert('Sessão encerrada com sucesso. Até a próxima investigação! 🚐💨');
     this.router.navigate(['']);
   }
 
   servico(): void {
-    if (!this.authService.isAuthenticated) {
-      this.telaAtiva = 'login';
-      return;
-      alert('Acesso negado, faça o login primeiro');
-    } else {
-      this.router.navigate(['/area-tutor']);
-    }
+    this.router.navigate(['/servicos']);
   }
 
   // CARRINHO COMPARTILHADO

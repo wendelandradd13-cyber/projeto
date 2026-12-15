@@ -23,7 +23,8 @@
       </p>
     </div>
 
-    <p class="demo-credentials">Acesso de demonstração: <strong>admin</strong> / <strong>123456</strong></p>
+    <p>Entre com seu e-mail cadastrado. Ainda não tem conta? Use “Aqui” abaixo.</p>
+    @if (erro) { <p role="alert">{{ erro }}</p> }
 
     <form
       class="login-form"
@@ -91,6 +92,7 @@
       </div>
 
       <div class="cadastro">
+        <p><a href="/recuperar">Esqueci minha senha</a></p>
         <label>
           Não tem conta, crie
           <a
@@ -101,7 +103,7 @@
         </label>
       </div>
 
-      <button type="submit" class="btn-login">
+      <button type="submit" class="btn-login" [disabled]="carregando">
         Entrar na Máquina do Mistério 🚐
       </button>
 

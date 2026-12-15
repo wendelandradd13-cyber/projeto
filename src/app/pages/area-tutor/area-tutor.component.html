@@ -1,37 +1,61 @@
-<div class="fundo">
-  <header class="category-banner">
-    <div class="banner-top-bar"><a routerLink="" class="btn-back-link">← Voltar para Home</a><button class="btn-logout" (click)="logout()">Sair 🚪</button></div>
-    <h2>🕵️ Central do Tutor: Jornada do Pet</h2>
-    <p>Acompanhe cada etapa do banho e da tosa do seu melhor amigo.</p>
-  </header>
-
-  <main class="tutor-container">
-    <div class="tracking-card">
-      <div class="card-header"><div><h2>{{ petSessao.nomePet }}</h2><p>{{ petSessao.servico }}</p><small>Tutor: {{ petSessao.tutor }}</small></div>
-        <div class="status-box"><span class="status-badge">{{ petSessao.statusTexto }}</span><small class="last-update">Atualizado às {{ petSessao.ultimaAtualizacao | date:'HH:mm' }}</small></div>
-      </div>
-      <div class="service-summary"><strong>Previsão:</strong> {{ petSessao.previsao }}</div>
-
-      <div class="timeline">
-        @for (nome of ['🐾 Chegada', '🔎 Avaliação', '🛁 Banho', '💨 Secagem', '✂️ Tosa', '✨ Finalização', '✅ Pronto']; track $index) {
-          <button class="step" [class.step-active]="petSessao.etapa === $index + 1" [class.step-done]="petSessao.etapa > $index + 1" (click)="mostrarEtapa($index + 1)">{{ nome }}</button>
-        }
-      </div>
-
-      <div class="etapa-atual-container"><h3>{{ tituloEtapa }}</h3><div class="foto-progresso"><img [src]="fotoAtual" [alt]="tituloEtapa"></div></div>
-    </div>
-
-    <div class="history-box"><h3>Histórico do atendimento</h3><div class="history-list">
-      @for (evento of petSessao.historico; track $index) { <div class="history-item"><span class="history-dot"></span><div><strong>{{ evento.titulo }}</strong><small>{{ evento.horario | date:'dd/MM, HH:mm' }}</small></div></div> }
-    </div></div>
-
-    @if (petSessao.etapa === 7) { <div class="comparison-section"><h3>📷 Álbum da Transformação</h3><div class="progression-grid">
-      @for (foto of ['etapa-chegada.png', 'etapa-banho.png', 'etapa-tosa.png', 'etapa-pronto.png']; track foto) { <div class="pet-photo-card"><img [src]="foto" alt="Foto do atendimento"></div> }
-    </div></div> }
-
-    <div class="notes-box"><h4>📝 Observações do Profissional</h4><p>{{ petSessao.observacao }}</p></div>
-    <div class="message-box"><h3>Fale com a equipe</h3><textarea [(ngModel)]="textoMensagem" placeholder="Digite uma dúvida ou observação"></textarea><button class="btn-message" (click)="enviarMensagem()">Enviar mensagem</button>@if (mensagemTutor) { <p class="feedback-message" role="status">{{ mensagemTutor }}</p> }</div>
-    @if (petSessao.etapa === 7) { <div class="card-footer"><button class="btn-download" (click)="baixarFotos()">📸 Baixar Álbum Completo</button>@if (mensagemDownload) { <p class="feedback-message" role="status">{{ mensagemDownload }}</p> }</div> }
-  </main>
-  <app-rodape />
+<div class="portal">
+ <header><a routerLink="/" class="brand">Scooby<span>Shop</span> 🐾</a><nav aria-label="Navegação principal"><a routerLink="/produtos">Produtos</a><a routerLink="/servicos">Serviços</a><button class="secondary" (click)="logout()">Sair</button></nav></header>
+ <main>
+  <div class="title"><div><p class="eyebrow">{{staff?'PAINEL DA EQUIPE':'ÁREA DO TUTOR'}}</p><h1>{{staff?'Cada cuidado, registrado.':'Seu pet em boas mãos.'}}</h1><p>{{staff?'Organize os atendimentos e mantenha os tutores informados.':'Acompanhe o atendimento, veja as fotos e converse com a equipe.'}}</p></div><span class="live" role="status">● {{connection}}</span></div>
+  @if(error){<div class="error" role="alert">{{error}} <button class="secondary" (click)="error='';refresh()">Atualizar</button></div>}
+  @if(notice){<p class="notice" role="status">{{notice}}</p>}
+  @if(loading){<p role="status">Carregando seus dados…</p>}
+  @if(!staff){
+   <div class="setup">
+    <section class="card"><h2>Meus pets</h2>
+     @for(p of pets;track p.id){<div class="pet"><div><strong>{{p.name}}</strong><p>{{p.notes||'Sem observações'}}</p></div><div><button class="secondary" (click)="editPet(p)">Editar</button><button class="secondary" [disabled]="busy" (click)="deletePet(p)">Excluir</button></div></div>}
+     <form (ngSubmit)="savePet()"><h3>{{editingPet?'Editar pet':'Adicionar pet'}}</h3><label>Nome<input name="petName" [(ngModel)]="petName" maxlength="100" required></label><label>Cuidados e observações<textarea name="petNotes" [(ngModel)]="petNotes" maxlength="1000" placeholder="Alergias, sensibilidades ou cuidados importantes"></textarea></label><button [disabled]="busy||!petName.trim()">{{editingPet?'Salvar alterações':'Cadastrar pet'}}</button>@if(editingPet){<button type="button" class="secondary" (click)="cancelPet()">Cancelar</button>}</form>
+    </section>
+    <section class="card"><h2>Agendar um cuidado</h2><form (ngSubmit)="book()">
+     <label>Pet<select name="pet" [(ngModel)]="petId" required>@for(p of pets;track p.id){<option [ngValue]="p.id">{{p.name}}</option>}</select></label>
+     <label>Serviço<select name="service" [(ngModel)]="serviceId" required>@for(s of services;track s.id){<option [ngValue]="s.id">{{s.name}} • {{s.priceCents/100 | currency:'BRL'}}</option>}</select></label>
+     <label>Horário disponível<select name="slot" [(ngModel)]="slot" required><option value="">Escolha um horário</option>@for(t of slots;track t){<option [value]="t">{{t | date:'dd/MM/yyyy HH:mm':'-0300'}} (Brasília)</option>}</select></label>
+     <p class="muted">Horários de Brasília. A confirmação aparece aqui após salvar.</p><button [disabled]="busy||!slot||!petId">Confirmar agendamento</button>
+    </form></section>
+   </div>
+  }
+  <div class="workspace">
+   <section class="card attendance"><h2>{{staff?'Atendimentos':'Meus atendimentos'}}</h2>
+    <label>Buscar<input [(ngModel)]="search" placeholder="Pet, tutor ou serviço"></label>
+    <label>Exibir<select [(ngModel)]="filter"><option value="active">Em andamento e agendados</option><option value="done">Concluídos e cancelados</option><option value="all">Todos</option></select></label>
+    @for(a of visibleAppointments;track a.id){<button class="appointment" [class.selected]="selected?.id===a.id" (click)="select(a)"><strong>{{a.pet.name}}</strong><span>{{a.service.name}}</span><small>{{a.scheduledAt | date:'dd/MM HH:mm':'-0300'}} • Brasília</small><span class="badge">{{a.cancelled?'Cancelado':a.collected?'Concluído':stages[a.stage]}}</span>@if(staff){<small>Tutor: {{a.pet.owner?.name}}</small>}</button>}
+    @empty{<p class="muted">Nenhum atendimento nesta seleção.</p>}
+   </section>
+   <section class="detail">
+    @if(selected;as a){
+     <article class="card"><div class="detail-title"><div><p class="eyebrow">ATENDIMENTO #{{a.id}}</p><h2>{{a.pet.name}} · {{a.service.name}}</h2><p>{{a.scheduledAt | date:'dd/MM/yyyy HH:mm':'-0300'}} (Brasília)</p></div><span class="badge">{{a.cancelled?'Cancelado':a.collected?'Concluído':stages[a.stage]}}</span></div>
+      <p class="muted">Último cuidado registrado: {{a.updatedAt | date:'dd/MM HH:mm':'-0300'}}</p>
+      @if(a.pet.notes){<p class="care"><strong>Cuidados do pet:</strong> {{a.pet.notes}}</p>}
+      @if(a.stage===0&&!a.cancelled){<details><summary>Alterar agendamento</summary><label>Novo horário<select [(ngModel)]="rescheduleSlot"><option value="">Escolha</option>@for(t of slots;track t){<option [value]="t">{{t | date:'dd/MM HH:mm':'-0300'}} Brasília</option>}</select></label><div class="actions"><button [disabled]="busy||!rescheduleSlot" (click)="reschedule()">Reagendar</button><button class="secondary" [disabled]="busy" (click)="cancel()">Cancelar atendimento</button></div></details>}<ol class="steps">@for(stage of stages;track $index){<li [class.done]="$index<=a.stage" [attr.aria-current]="$index===a.stage?'step':null"><span>{{$index+1}}</span>{{stage}}</li>}</ol>
+      @if(a.notes){<p class="care">{{a.notes}}</p>}
+      @if(staff && !a.collected && !a.cancelled){<label>Observação para o tutor<textarea [(ngModel)]="note" maxlength="1000" placeholder="Como o pet está? Registre o cuidado realizado."></textarea></label><div class="actions"><button [disabled]="busy||!note.trim()" (click)="saveNote()">Registrar observação</button>@if(a.stage<7){<button [disabled]="busy" (click)="advance()">Avançar: {{stages[a.stage+1]}}</button>}</div>}
+      @if(a.stage===7&&!a.collected){<p class="notice">Tudo pronto! Seu pet está aguardando a retirada.</p><button [disabled]="busy" (click)="collect()">Confirmar retirada</button>}
+      @if(a.collected&&!staff&&!a.rating){<form (ngSubmit)="rate()"><label>Como foi o atendimento?<select name="rating" [(ngModel)]="rating"><option [ngValue]="5">5 — Excelente</option><option [ngValue]="4">4 — Bom</option><option [ngValue]="3">3 — Regular</option><option [ngValue]="2">2 — Ruim</option><option [ngValue]="1">1 — Muito ruim</option></select></label><button [disabled]="busy">Enviar avaliação</button></form>}
+      @if(a.rating){<p>Avaliação do atendimento: {{a.rating}} de 5 ★</p>}
+     </article>
+     <article class="card"><h2>Álbum do atendimento</h2><p class="muted">Fotos enviadas pela equipe ao longo dos cuidados.</p>
+      @if(staff){<label>Adicionar foto (PNG ou JPEG, até 5 MB)<input type="file" accept="image/png,image/jpeg" [disabled]="busy" (change)="upload($event)"></label>}
+      <div class="gallery">@for(p of a.photos;track p.id){<figure>@if(photoUrls[p.id]){<img [src]="photoUrls[p.id]" [alt]="a.pet.name+' — '+stages[p.stage]" loading="lazy">}<figcaption>{{stages[p.stage]}} · {{p.at | date:'HH:mm':'-0300'}}</figcaption></figure>}@empty{<p>Nenhuma foto enviada ainda.</p>}</div>
+      @if(a.photos.length){<button class="secondary" [disabled]="busy" (click)="album()">Baixar álbum completo</button>}
+     </article>
+     <article class="card"><h2>{{staff?'Conversa com o tutor':'Fale com a equipe'}}</h2><p class="muted">As mensagens ficam registradas neste atendimento. O envio não garante resposta imediata.</p>
+      <div class="messages">@for(m of a.messages;track m.id){<div class="message"><strong>{{m.author}}</strong><small>{{m.at | date:'dd/MM HH:mm':'-0300'}}</small><p>{{m.text}}</p></div>}@empty{<p>Inicie a conversa.</p>}</div>
+      <form (ngSubmit)="sendMessage()"><label>Mensagem<textarea name="message" [(ngModel)]="message" maxlength="2000" required></textarea></label><button [disabled]="busy||!message.trim()">Enviar mensagem</button></form>
+     </article>
+     <article class="card"><h2>Histórico de cuidados</h2><ol class="timeline">@for(h of a.history;track h.id){<li><strong>{{h.description}}</strong><span>{{h.at | date:'dd/MM HH:mm':'-0300'}} · {{h.author}}</span></li>}</ol></article>
+    }@else{<div class="card empty"><span>🐾</span><h2>Acompanhe cada cuidado</h2><p>Selecione um atendimento para ver as etapas, fotos e mensagens.</p></div>}
+   </section>
+  </div>
+ <section class="card"><h2>{{staff?'Pedidos da loja':'Meus pedidos'}}</h2>
+ @for(o of orders;track o.id){<details class="mb-3"><summary>Pedido #{{o.id}} · {{o.totalCents/100 | currency:'BRL'}} · {{o.status}}</summary><p>{{o.createdAt | date:'dd/MM/yyyy HH:mm':'-0300'}}</p>@for(i of o.items;track i.id){<p>{{i.quantity}} × {{i.name}}</p>}</details>}@empty{<p>Nenhum pedido registrado.</p>}
+ </section>
+ @if(staff){<section class="card"><h2>Estoque e preços</h2><p>Preços informados em centavos. Exemplo: 2990 = R$ 29,90.</p>
+ <details><summary>Editar catálogo</summary>@for(p of products;track p.id){<form (ngSubmit)="saveProduct(p)" class="pet"><strong>{{p.name}}</strong><label>Preço (centavos)<input type="number" name="price" [(ngModel)]="p.priceCents" min="1" max="10000000" required></label><label>Estoque<input type="number" name="stock" [(ngModel)]="p.stock" min="0" max="100000" required></label><button [disabled]="busy">Salvar</button></form>}</details></section>}
+ <section class="card"><details><summary>Segurança da conta</summary><form (ngSubmit)="changePassword()"><label>Senha atual<input type="password" autocomplete="current-password" name="currentPassword" [(ngModel)]="currentPassword" required maxlength="128"></label><label>Nova senha<input type="password" autocomplete="new-password" name="newPassword" [(ngModel)]="newPassword" required minlength="10" maxlength="128"></label><button [disabled]="busy||newPassword.length<10||!currentPassword">Alterar senha e sair</button></form></details></section>
+ </main>
 </div>

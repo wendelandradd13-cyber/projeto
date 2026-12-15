@@ -23,6 +23,7 @@
       </p>
     </div>
 
+    @if (erro) { <p role="alert">{{ erro }}</p> }
     <form
         class="cadastro-form"
         #cadastroForm="ngForm"
@@ -74,7 +75,8 @@
             id="password"
             name="senha"
             [(ngModel)]="senhaDigitada"
-            placeholder="Digite uma senha segura..."
+            placeholder="Pelo menos 10 caracteres"
+            minlength="10"
             required
           >
 
@@ -113,7 +115,7 @@
         </label>
       </div>
 
-      <button type="submit" class="btn-cadastro">
+      <button type="submit" class="btn-cadastro" [disabled]="carregando">
         Concluir Cadastro 🐾
       </button>
 

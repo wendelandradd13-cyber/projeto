@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
@@ -10,6 +10,7 @@ import { CarrinhoService } from '../../componentes/services/carrinho.service'; /
   standalone: true,
   imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './linha-antimonstro.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './linha-antimonstro.component.css'
 })
 export class LinhaAntimonstroComponent {

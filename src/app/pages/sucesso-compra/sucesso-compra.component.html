@@ -4,20 +4,21 @@
     <h2>Máquina do Mistério 🛒</h2>
     
     @if (compraFinalizada) {
-      <h3>Sua compra foi realizada com sucesso!</h3>
-      <p>A Máquina do Mistério já está na estrada preparando a entrega dos seus pedidos do Scooby. 🐾✨</p>
+      <h3>Pedido #{{pedidoId}} registrado!</h3>
+      <p>Pagamento e retirada na loja. Nenhuma cobrança online foi realizada.</p>
     } @else {
       <h3>Seu Carrinho de Investigações</h3>
       <p>Confira os itens que você separou para a próxima missão!</p>
     }
 
     <hr>
+    @if(erro){<p role="alert">{{erro}}</p>}
 
     <h4>Itens no Carrinho:</h4>
     <div class="lista-itens">
       @for (item of produtosComprados; track item.id) {
         <div class="item-linha">
-          <span>🐾 {{ item.nome }}</span>
+          <span>🐾 {{ item.quantidade || 1 }} × {{ item.nome }}</span>
           <div class="item-acoes">
             <strong>R$ {{ item.preco.toFixed(2) }}</strong>
             @if (!compraFinalizada) {
@@ -39,7 +40,8 @@
 
     <div class="grupo-botoes">
       @if (!compraFinalizada && produtosComprados.length > 0) {
-        <button class="btn-finalizar" (click)="confirmarCompra()">Confirmar e Finalizar Compra 💳</button>
+        <p>Preços e estoque serão conferidos ao confirmar. Pagamento na retirada.</p>
+        <button class="btn-finalizar" [disabled]="enviando" (click)="confirmarCompra()">{{enviando?'Registrando…':'Confirmar pedido para retirada'}}</button>
       }
 
       <button routerLink="/" class="btn-voltar" (click)="aoVoltar()">

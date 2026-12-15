@@ -1,8 +1,11 @@
 
 import { Routes } from '@angular/router';
-import { authGuard } from './componentes/guards/auth.guard';
+import { authGuard, staffGuard } from './componentes/guards/auth.guard';
 
 export const routes: Routes = [
+  { path:'recuperar',loadComponent:()=>import('./pages/login/recovery.component').then(c=>c.RecoveryComponent) },
+  { path: 'servicos', loadComponent: () => import('./pages/services/services.component').then(c => c.ServicesComponent) },
+  { path: 'funcionario', canActivate: [authGuard, staffGuard], loadComponent: () => import('./pages/area-tutor/area-tutor.component').then(c => c.AreaTutorComponent) },
 
   // PÁGINA INICIAL
   {
@@ -66,6 +69,7 @@ export const routes: Routes = [
 
   {
     path: 'sucesso-compra',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/sucesso-compra/sucesso-compra.component')
         .then(c => c.SucessoCompraComponent)

@@ -15,10 +15,15 @@
     </nav>
 
     <div class="auth-links">
+      @if(authService.isAuthenticated){
+        <a [routerLink]="authService.isAdmin?'/funcionario':'/area-tutor'">Minha área</a>
+        <button type="button" class="btn-login" (click)="logout()">Sair</button>
+      } @else {
       <button type="button" class="btn-login"
         (click)="ligarMaquinaDoMisterio()">
         Entrar
       </button>
+      }
 
       <button type="button" class="btn-carrinho"
         (click)="abrirFecharCarrinho()">

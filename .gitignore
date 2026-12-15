@@ -8,6 +8,14 @@
 
 # Node
 /node_modules
+**/bin/
+**/obj/
+**/.vs/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/appsettings.Local.json
+.env
 npm-debug.log
 yarn-error.log
 

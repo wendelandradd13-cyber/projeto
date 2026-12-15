@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router'; // 1. Importado o Router
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
@@ -10,6 +10,7 @@ import { CarrinhoService } from '../../componentes/services/carrinho.service'; /
   standalone: true, // Garante que as imports funcionem no modelo Standalone
   imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './bau-disfarce.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './bau-disfarce.component.css'
 })
 export class BauDisfarceComponent {

@@ -1,7 +1,8 @@
 
-import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../componentes/services/auth.service';
 import {
   CarrinhoService,
   Produto
@@ -10,12 +11,16 @@ import {
 @Component({
   selector: 'app-sucesso-compra',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './sucesso-compra.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sucesso-compra.component.css'
 })
 export class SucessoCompraComponent implements OnInit {
   private carrinhoService = inject(CarrinhoService);
+  private auth=inject(AuthService);
+  erro='';enviando=false;pedidoId=0;
+  private requestId=typeof crypto!=='undefined'?crypto.randomUUID():'';
 
   produtosComprados: Produto[] = [];
   totalDaCompra = 0;
@@ -46,14 +51,18 @@ export class SucessoCompraComponent implements OnInit {
     this.carregarCarrinho();
   }
 
-  confirmarCompra(): void {
+  async confirmarCompra(): Promise<void> {
+    if(this.enviando||this.compraFinalizada)return;
     if (this.produtosComprados.length === 0) {
       alert('Seu carrinho está vazio!');
       return;
     }
 
-    this.compraFinalizada = true;
-    alert('Pedido enviado para a Máquina do Mistério! 🚐💨');
+    this.erro='';this.enviando=true;
+    try{
+      const order=await this.auth.request<{id:number;totalCents:number}>('/pedidos',{method:'POST',body:JSON.stringify({requestId:this.requestId,items:this.produtosComprados.map(p=>({name:p.nome,quantity:p.quantidade||1}))})});
+      this.pedidoId=order.id;this.totalDaCompra=order.totalCents/100;this.compraFinalizada=true;this.carrinhoService.limparCarrinho();
+    }catch(e){this.erro=(e as Error).message;}finally{this.enviando=false;}
   }
 
   aoVoltar(): void {

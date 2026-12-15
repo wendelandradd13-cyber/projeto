@@ -1,0 +1,10 @@
+node_modules
+.git
+.angular
+dist
+tmp
+**/bin
+**/obj
+**/*.db*
+.env
+**/appsettings.Local.json

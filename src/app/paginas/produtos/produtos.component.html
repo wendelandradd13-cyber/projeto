@@ -1,5 +1,7 @@
 
 <section class="catalogo">
+  <a href="/">← Voltar à loja</a>
+  @if(erro){<p role="alert">{{erro}}</p><button (click)="carregarProdutos()">Tentar novamente</button>}
 
   <!-- CABEÇALHO -->
   <header class="catalogo-header">

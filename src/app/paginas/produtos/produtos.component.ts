@@ -1,8 +1,9 @@
 
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../../componentes/services/auth.service';
 import { Subscription } from 'rxjs';
 
 import {
@@ -15,12 +16,16 @@ import {
   standalone: true,
   imports: [CurrencyPipe, FormsModule],
   templateUrl: './produtos.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './produtos.component.css'
 })
 export class ProdutosComponent implements OnDestroy {
 
   private carrinhoService = inject(CarrinhoService);
   private router = inject(Router);
+  private auth=inject(AuthService);
+  erro='';
+  async carregarProdutos(){try{const products=await this.auth.request<{id:number;name:string;priceCents:number;image:string;category:string;stock:number}[]>('/produtos');this.produtos=products.map(p=>({nome:p.name,preco:p.priceCents/100,imagem:p.image,categoria:p.category}));this.erro='';}catch(e){this.erro=(e as Error).message;}}
   private carrinhoSubscription!: Subscription;
 
   // CONTROLE DO CARRINHO
@@ -31,144 +36,7 @@ export class ProdutosComponent implements OnDestroy {
   quantidades: { [nome: string]: number } = {};
 
   // LISTA DE PRODUTOS
-  produtos = [
-    {
-      nome: 'Ração Premium para Cães',
-      preco: 89.90,
-      imagem: '/images/racao-cachorro.png',
-      categoria: 'Cachorros'
-    },
-    {
-      nome: 'Brinquedo Interativo',
-      preco: 34.90,
-      imagem: '/images/brinquedo-gato.png',
-      categoria: 'Brinquedos'
-    },
-    {
-      nome: 'Coleira Confortável',
-      preco: 49.90,
-      imagem: '/images/coleira-cachorro.png',
-      categoria: 'Cachorros'
-    },
-    {
-      nome: 'Ração Especial para Gatos',
-      preco: 74.90,
-      imagem: '/images/racao-gato.png',
-      categoria: 'Gatos'
-    },
-    {
-      nome: 'Shampoo para pets',
-      preco: 29.90,
-      imagem: '/images/shampoo-pets.png',
-      categoria: 'Higiene e cuidados'
-    },
-    {
-      nome: 'Escova para pelos',
-      preco: 24.90,
-      imagem: '/images/escova-pelos.png',
-      categoria: 'Higiene e cuidados'
-    },
-
-    // MÁQUINA DO MISTÉRIO
-    {
-      nome: 'Cinto de Segurança, Pé na Estrada',
-      preco: 28.90,
-      imagem: '/cinto-seguranca.png',
-      categoria: 'Passeio e transporte'
-    },
-    {
-      nome: 'Capa Protetora Anti-Lama',
-      preco: 89.90,
-      imagem: '/capa-banco.png',
-      categoria: 'Passeio e transporte'
-    },
-    {
-      nome: 'Garrafa Portátil Sede de Aventura',
-      preco: 34.90,
-      imagem: '/garrafa-portatil.png',
-      categoria: 'Passeio e transporte'
-    },
-
-    // SALSICHA & CIA
-    {
-      nome: 'Ração Salsicha Super Lanche (15kg)',
-      preco: 189.90,
-      imagem: '/racao-giga2.png',
-      categoria: 'Alimentação'
-    },
-    {
-      nome: 'Banquete de Patês do Salsicha',
-      preco: 45.00,
-      imagem: '/combo-sache2.png',
-      categoria: 'Alimentação'
-    },
-    {
-      nome: 'Super Tigela Giga Sanduíche',
-      preco: 39.90,
-      imagem: '/tigela-giga.jpg',
-      categoria: 'Comedouros e acessórios'
-    },
-
-    // LINHA ANTIMONSTROS
-    {
-      nome: 'Shampoo Espanta Fantasma',
-      preco: 32.90,
-      imagem: '/shampoo-antimonstro.png',
-      categoria: 'Higiene e cuidados'
-    },
-    {
-      nome: 'Spray Detetor de Pistas',
-      preco: 24.50,
-      imagem: '/spray-monstro.png',
-      categoria: 'Higiene e cuidados'
-    },
-    {
-      nome: 'Coleira Lanterna Choque de Coragem',
-      preco: 45.90,
-      imagem: '/coleira-led.png',
-      categoria: 'Acessórios e segurança'
-    },
-
-    // BAÚ DE DISFARCES
-    {
-      nome: 'Capa Fantasma do Lençol',
-      preco: 19.99,
-      imagem: '/capa-fantasma.png',
-      categoria: 'Roupinhas e fantasias'
-    },
-    {
-      nome: 'Lenço Investigador Fred',
-      preco: 19.99,
-      imagem: '/lenco.png',
-      categoria: 'Roupinhas e fantasias'
-    },
-    {
-      nome: 'Sobretudo, Mestre dos Disfarces',
-      preco: 64.90,
-      imagem: '/sobretudo.png',
-      categoria: 'Roupinhas e fantasias'
-    },
-
-    // BISCOITOS SCOOBY
-    {
-      nome: 'Biscoito Scooby Tradicional',
-      preco: 29.90,
-      imagem: '/biscoito-lata.jpg',
-      categoria: 'Petiscos'
-    },
-    {
-      nome: 'Snack Biscoito da Coragem',
-      preco: 18.50,
-      imagem: '/biscoito-frango2.png',
-      categoria: 'Petiscos'
-    },
-    {
-      nome: 'Super Biscoito Scooby Giga',
-      preco: 34.90,
-      imagem: '/biscoito-giga.jpg',
-      categoria: 'Petiscos'
-    }
-  ];
+  produtos:{nome:string;preco:number;imagem:string;categoria:string}[]=[];
 
   // FILTROS
   termoPesquisa = '';
@@ -189,6 +57,7 @@ export class ProdutosComponent implements OnDestroy {
   ];
 
   constructor() {
+    if(typeof window!=='undefined')void this.carregarProdutos();
     // ESCUTA AS ALTERAÇÕES DO CARRINHO
     this.carrinhoSubscription = this.carrinhoService.itens$.subscribe(
       itens => {
