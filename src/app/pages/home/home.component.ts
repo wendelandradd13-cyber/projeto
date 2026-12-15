@@ -3,7 +3,6 @@ import { Component, inject } from '@angular/core';
 import {
   Router,
   RouterLink,
-  RouterOutlet,
   ActivatedRoute
 } from '@angular/router';
 
@@ -34,7 +33,6 @@ type Produto =
     RouterLink,
     RodapeComponent,
     LoginComponent,
-    RouterOutlet,
     CadastroComponent
   ],
   templateUrl: './home.component.html',
@@ -204,6 +202,8 @@ export class HomeComponent {
 
   servico(): void {
     if (!this.authService.isAuthenticated) {
+      this.telaAtiva = 'login';
+      return;
       alert('Acesso negado, faça o login primeiro');
     } else {
       this.router.navigate(['/area-tutor']);

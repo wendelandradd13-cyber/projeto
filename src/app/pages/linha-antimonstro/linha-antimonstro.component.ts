@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router'; // Importado o Router aqui
+import { Router } from '@angular/router';
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
 import { AuthService } from '../../componentes/services/auth.service';
@@ -8,7 +8,7 @@ import { CarrinhoService } from '../../componentes/services/carrinho.service'; /
 @Component({
   selector: 'app-linha-antimonstro',
   standalone: true,
-  imports: [RouterLink, RodapeComponent, CategoryHeaderComponent],
+  imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './linha-antimonstro.component.html',
   styleUrl: './linha-antimonstro.component.css'
 })

@@ -1,108 +1,37 @@
 <div class="fundo">
-    <header class="category-banner">
-        <div class="banner-top-bar">
-            <a routerLink="" class="btn-back-link">
-                ← Voltar para Home
-            </a>
-            <button class="btn-logout" (click)="logout()">
-                Sair 🚪
-            </button>
-        </div>
-        <h2>🕵️ Central do Tutor: Câmera do Mistério</h2>
-        <p>
-            Acompanhe em tempo real cada etapa do banho e da tosa do seu melhor amigo.
-        </p>
-    </header>
+  <header class="category-banner">
+    <div class="banner-top-bar"><a routerLink="" class="btn-back-link">← Voltar para Home</a><button class="btn-logout" (click)="logout()">Sair 🚪</button></div>
+    <h2>🕵️ Central do Tutor: Jornada do Pet</h2>
+    <p>Acompanhe cada etapa do banho e da tosa do seu melhor amigo.</p>
+  </header>
 
-    <main class="tutor-container">
-        <div class="tracking-card">
-            <div class="card-header">
-                <div>
-                    <h2>{{ petSessao.nomePet }}</h2>
-                    <p>{{ petSessao.servico }}</p>
-                    <small>
-                        Tutor: {{ petSessao.tutor }}
-                    </small>
-                </div>
-                <div class="status-box">
-                    <span class="status-badge">
-                        {{ petSessao.statusTexto }}
-                    </span>
-                </div>
-            </div>
+  <main class="tutor-container">
+    <div class="tracking-card">
+      <div class="card-header"><div><h2>{{ petSessao.nomePet }}</h2><p>{{ petSessao.servico }}</p><small>Tutor: {{ petSessao.tutor }}</small></div>
+        <div class="status-box"><span class="status-badge">{{ petSessao.statusTexto }}</span><small class="last-update">Atualizado às {{ petSessao.ultimaAtualizacao | date:'HH:mm' }}</small></div>
+      </div>
+      <div class="service-summary"><strong>Previsão:</strong> {{ petSessao.previsao }}</div>
 
-            <!-- Linha do tempo interativa -->
-            <div class="timeline">
-                <button class="step" [class.step-active]="petSessao.etapa === 1" (click)="mostrarEtapa(1)">
-                    🐾 Chegada
-                </button>
-                <button class="step" [class.step-active]="petSessao.etapa === 2" (click)="mostrarEtapa(2)">
-                    🛁 Banho
-                </button>
-                <button class="step" [class.step-active]="petSessao.etapa === 3" (click)="mostrarEtapa(3)">
-                    ✂️ Tosa
-                </button>
-                <button class="step" [class.step-active]="petSessao.etapa === 4" (click)="mostrarEtapa(4)">
-                    ✅ Pronto
-                </button>
-            </div>
-
-            <!-- Exibição da Etapa Selecionada/Atual -->
-            <div class="etapa-atual-container">
-                <h3>{{ tituloEtapa }}</h3>
-                <div class="foto-progresso">
-                    <img [src]="fotoAtual" [alt]="tituloEtapa">
-                </div>
-            </div>
-        </div>
-
-        <!-- Álbum completo da Transformação (Exibido apenas na Etapa 4) -->
-        @if (petSessao.etapa === 4) {
-        <div class="comparison-section">
-            <h3>📷 Álbum da Transformação</h3>
-            <div class="progression-grid">
-                <div class="pet-photo-card">
-                    <span class="photo-tag">Chegada</span>
-                    <img src="etapa-chegada.png" alt="Chegada do Pet">
-                </div>
-                
-                <div class="transform-arrow">➜</div>
-                
-                <div class="pet-photo-card">
-                    <span class="photo-tag">Banho</span>
-                    <img src="etapa-banho.png" alt="Banho do Pet">
-                </div>
-                
-                <div class="transform-arrow">➜</div>
-                
-                <div class="pet-photo-card">
-                    <span class="photo-tag">Tosa</span>
-                    <img src="etapa-tosa.png" alt="Tosa do Pet">
-                </div>
-                
-                <div class="transform-arrow">➜</div>
-                
-                <div class="pet-photo-card">
-                    <span class="photo-tag">Resultado</span>
-                    <img src="etapa-pronto.png" alt="Pet Pronto">
-                </div>
-            </div>
-        </div>
+      <div class="timeline">
+        @for (nome of ['🐾 Chegada', '🔎 Avaliação', '🛁 Banho', '💨 Secagem', '✂️ Tosa', '✨ Finalização', '✅ Pronto']; track $index) {
+          <button class="step" [class.step-active]="petSessao.etapa === $index + 1" [class.step-done]="petSessao.etapa > $index + 1" (click)="mostrarEtapa($index + 1)">{{ nome }}</button>
         }
+      </div>
 
-        <!-- Observações -->
-        <div class="notes-box">
-            <h4>📝 Observações do Profissional</h4>
-            <p>{{ petSessao.observacao }}</p>
-        </div>
+      <div class="etapa-atual-container"><h3>{{ tituloEtapa }}</h3><div class="foto-progresso"><img [src]="fotoAtual" [alt]="tituloEtapa"></div></div>
+    </div>
 
-        <!-- Botões -->
-        <div class="card-footer">
-            <button class="btn-download" (click)="baixarFotos()">
-                📸 Baixar Álbum Completo
-            </button>
-        </div>
-    </main>
+    <div class="history-box"><h3>Histórico do atendimento</h3><div class="history-list">
+      @for (evento of petSessao.historico; track $index) { <div class="history-item"><span class="history-dot"></span><div><strong>{{ evento.titulo }}</strong><small>{{ evento.horario | date:'dd/MM, HH:mm' }}</small></div></div> }
+    </div></div>
 
-    <app-rodape />
+    @if (petSessao.etapa === 7) { <div class="comparison-section"><h3>📷 Álbum da Transformação</h3><div class="progression-grid">
+      @for (foto of ['etapa-chegada.png', 'etapa-banho.png', 'etapa-tosa.png', 'etapa-pronto.png']; track foto) { <div class="pet-photo-card"><img [src]="foto" alt="Foto do atendimento"></div> }
+    </div></div> }
+
+    <div class="notes-box"><h4>📝 Observações do Profissional</h4><p>{{ petSessao.observacao }}</p></div>
+    <div class="message-box"><h3>Fale com a equipe</h3><textarea [(ngModel)]="textoMensagem" placeholder="Digite uma dúvida ou observação"></textarea><button class="btn-message" (click)="enviarMensagem()">Enviar mensagem</button>@if (mensagemTutor) { <p class="feedback-message" role="status">{{ mensagemTutor }}</p> }</div>
+    @if (petSessao.etapa === 7) { <div class="card-footer"><button class="btn-download" (click)="baixarFotos()">📸 Baixar Álbum Completo</button>@if (mensagemDownload) { <p class="feedback-message" role="status">{{ mensagemDownload }}</p> }</div> }
+  </main>
+  <app-rodape />
 </div>

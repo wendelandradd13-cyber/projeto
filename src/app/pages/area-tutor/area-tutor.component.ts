@@ -1,92 +1,61 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { PetService, Pet } from '../../componentes/services/pet.service';
 import { AuthService } from '../../componentes/services/auth.service';
 
-
 @Component({
-  selector: 'app-area-tutor',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    RodapeComponent
-  ],
-  templateUrl: './area-tutor.component.html',
-  styleUrls: ['./area-tutor.component.css']
+  selector: 'app-area-tutor', standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink, RodapeComponent],
+  templateUrl: './area-tutor.component.html', styleUrls: ['./area-tutor.component.css']
 })
 export class AreaTutorComponent implements OnInit {
   private router = inject(Router);
   private petService = inject(PetService);
   private authService = inject(AuthService);
-
   petSessao!: Pet;
+  mensagemDownload = '';
+  mensagemTutor = '';
+  textoMensagem = '';
 
-  ngOnInit(): void {
-    this.petService.pet$.subscribe(pet => {
-      this.petSessao = pet;
-    });
-  }
+  ngOnInit(): void { this.petService.pet$.subscribe(pet => this.petSessao = pet); }
 
-  // Retorna dinamicamente a foto com base no botão clicado na timeline
   get fotoAtual(): string {
     if (!this.petSessao) return '';
-
-    switch (this.petSessao.etapa) {
-      case 1:
-        return this.petSessao.fotoChegada || 'etapa-chegada.png';
-      case 2:
-        return this.petSessao.fotoBanho || 'etapa-banho.png';
-      case 3:
-        // CORRIGIDO: Antes estava repetindo a foto do banho aqui
-        return this.petSessao.fotoTosa || 'etapa-tosa.png';
-      case 4:
-        return this.petSessao.fotoDepois || 'etapa-pronto.png';
-      default:
-        return 'assets/etapa-chegada.jpg';
-    }
+    if (this.petSessao.etapa === 1 || this.petSessao.etapa === 2) return this.petSessao.fotoChegada || 'etapa-chegada.png';
+    if (this.petSessao.etapa === 3 || this.petSessao.etapa === 4) return this.petSessao.fotoBanho || 'etapa-banho.png';
+    if (this.petSessao.etapa === 5 || this.petSessao.etapa === 6) return this.petSessao.fotoTosa || 'etapa-tosa.png';
+    return this.petSessao.fotoDepois || 'etapa-pronto.png';
   }
 
-  // Retorna o texto explicativo da etapa atual
   get tituloEtapa(): string {
-    if (!this.petSessao) return '';
-
-    switch (this.petSessao.etapa) {
-      case 1:
-        return '🐾 Seu pet acabou de chegar ao Pet Shop';
-      case 2:
-        return '🛁 Seu pet está tomando banho';
-      case 3:
-        return '✂️ Seu pet está na tosa';
-      case 4:
-        return '🎉 Seu pet está pronto para retirada';
-      default:
-        return '';
-    }
+    const titulos = ['', '🐾 Seu pet acabou de chegar ao Pet Shop', '🔎 A equipe está fazendo a avaliação inicial',
+      '🛁 Seu pet está tomando banho', '💨 Seu pet está na secagem', '✂️ Seu pet está na tosa',
+      '✨ Seu pet está na finalização', '🎉 Seu pet está pronto para retirada'];
+    return this.petSessao ? titulos[this.petSessao.etapa] : '';
   }
 
-  baixarFotos() {
-    alert('📸 Download iniciado!');
-  }
-  
-  // Atualiza a etapa quando o tutor clica nos botões da timeline
-  mostrarEtapa(etapa: number) {
-    if (this.petSessao) {
-      this.petSessao.etapa = etapa;
-    }
+  mostrarEtapa(etapa: number): void { if (this.petSessao) this.petService.atualizarEtapa(etapa); }
+
+  baixarFotos(): void {
+    ['etapa-chegada.png', 'etapa-banho.png', 'etapa-tosa.png', 'etapa-pronto.png'].forEach((foto, index) => {
+      window.setTimeout(() => { const link = document.createElement('a'); link.href = foto; link.download = foto; link.click(); }, index * 250);
+    });
+    this.mensagemDownload = 'Download do álbum iniciado.';
+    window.setTimeout(() => this.mensagemDownload = '', 5000);
   }
 
-   logout() {
-    // 3. Chama o logout do serviço (ele limpa o localStorage['app_user'] e o estado)
+  enviarMensagem(): void {
+    if (!this.textoMensagem.trim()) return;
+    this.mensagemTutor = 'Mensagem enviada para a equipe do Pet Shop.';
+    this.textoMensagem = '';
+    window.setTimeout(() => this.mensagemTutor = '', 5000);
+  }
+
+  logout(): void {
     this.authService.logout();
-    
-    // 4. Feedback para o usuário
-    alert('Sessão encerrada com sucesso. Até a próxima investigação! 🚐💨');
-
-    // 5. Redireciona para a raiz (sua tela de login/home)
     this.router.navigate(['']);
   }
 }

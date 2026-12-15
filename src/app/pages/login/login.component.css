@@ -108,6 +108,8 @@
   margin: 0 0 25px;
 }
 
+.demo-credentials { color: #164E40; font-size: .82rem; margin: -12px 0 10px; }
+
 /* FORMULÁRIO */
 .login-form {
   display: flex;

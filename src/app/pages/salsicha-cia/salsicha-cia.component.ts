@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
 import { AuthService } from '../../componentes/services/auth.service';
 import { CarrinhoService } from '../../componentes/services/carrinho.service';
 
 @Component({
   selector: 'app-salsicha-cia',
-  imports: [RodapeComponent, RouterLink, CategoryHeaderComponent],
+  imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './salsicha-cia.component.html',
   styleUrl: './salsicha-cia.component.css'
 })

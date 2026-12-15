@@ -45,7 +45,7 @@ export class LoginComponent {
     if (sucesso) {
       alert('Login efetuado com sucesso!');
       this.fecharModal.emit();
-      this.router.navigate(['/biscoitos']);
+      this.router.navigate(['/']);
     } else {
       alert('Usuário ou senha incorretos!');
     }

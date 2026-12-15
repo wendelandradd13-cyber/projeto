@@ -10,8 +10,8 @@
 
     <nav class="nav-bar">
       <a href="#inicio">Início</a>
-      <a href="#produtos">Produtos</a>
-      <a href="#servicos">Serviços</a>
+      <a routerLink="/produtos">Produtos</a>
+      <a href="#servicos" (click)="servico(); $event.preventDefault()">Serviços</a>
     </nav>
 
     <div class="auth-links">
@@ -136,7 +136,7 @@
         </p>
 
         <div class="hero-buttons">
-          <a href="#produtos" class="btn-primary">
+          <a routerLink="/produtos" class="btn-primary">
             Conheça nossos produtos
           </a>
 

@@ -1,5 +1,6 @@
 
 import { Routes } from '@angular/router';
+import { authGuard } from './componentes/guards/auth.guard';
 
 export const routes: Routes = [
 
@@ -57,6 +58,7 @@ export const routes: Routes = [
 
   {
     path: 'area-tutor',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/area-tutor/area-tutor.component')
         .then(c => c.AreaTutorComponent)

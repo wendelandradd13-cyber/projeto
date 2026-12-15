@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { RodapeComponent } from '../../componentes/rodape/rodape.component';
 import { CategoryHeaderComponent } from '../../componentes/category-header/category-header.component';
 import { AuthService } from '../../componentes/services/auth.service';
@@ -7,7 +7,7 @@ import { CarrinhoService } from '../../componentes/services/carrinho.service';
 
 @Component({
   selector: 'app-maquina-misterio',
-  imports: [RouterLink, RodapeComponent, CategoryHeaderComponent],
+  imports: [RodapeComponent, CategoryHeaderComponent],
   templateUrl: './maquina-misterio.component.html',
   styleUrl: './maquina-misterio.component.css'
 })
