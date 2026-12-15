@@ -1,113 +1,422 @@
+
 <div class="fundo">
-  <!-- BARRA SUPERIOR -->
-  <div class="top-bar">
+
+  <!-- CABEÇALHO -->
+  <header class="top-bar">
     <div class="logo">
-      <span class="scooby-text">Scooby</span><span class="shop-text">Shop🐾</span>
+      <span class="scooby-text">Scooby</span>
+      <span class="shop-text">Shop 🐾</span>
     </div>
 
+    <nav class="nav-bar">
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#servicos">Serviços</a>
+    </nav>
+
     <div class="auth-links">
-      <button type="button" class="btn-login login" (click)="ligarMaquinaDoMisterio()">
-        Entrar na Máquina do Mistério 🚐
+      <button type="button" class="btn-login"
+        (click)="ligarMaquinaDoMisterio()">
+        Entrar
+      </button>
+
+      <button type="button" class="btn-carrinho"
+        (click)="abrirFecharCarrinho()">
+        🛒 Carrinho ({{ totalItens }})
       </button>
 
       @if (telaAtiva === 'login') {
-      <app-login (irParaCadastro)="telaAtiva = 'cadastro'" (fecharModal)="telaAtiva = 'nenhuma'">
-      </app-login>
+        <app-login
+          (irParaCadastro)="telaAtiva = 'cadastro'"
+          (fecharModal)="telaAtiva = 'nenhuma'">
+        </app-login>
       } @else if (telaAtiva === 'cadastro') {
-      <app-cadastro (irParaLogin)="telaAtiva = 'login'" (fecharModal)="telaAtiva = 'nenhuma'">
-      </app-cadastro>
+        <app-cadastro
+          (irParaLogin)="telaAtiva = 'login'"
+          (fecharModal)="telaAtiva = 'nenhuma'">
+        </app-cadastro>
       }
     </div>
-  </div>
+  </header>
 
-  <!-- BARRA DE NAVEGAÇÃO DE CATEGORIAS -->
-  <nav class="nav-bar">
-    <ul>
-      <li><a href="#" routerLink="/biscoitos">Biscoitos Scooby <span class="material-symbols-outlined arrow"></span></a>
-      </li>
-      <li><a href="#" routerLink="/salsicha-cia">Salsicha & Cia <span
-            class="material-symbols-outlined arrow"></span></a></li>
-      <li><a href="#" routerLink="/linha-antimonstro">Linha Antimonstros <span
-            class="material-symbols-outlined arrow"></span></a></li>
-      <li><a href="#" routerLink="/maquina-misterio">Máquina de Mistério <span
-            class="material-symbols-outlined arrow"></span></a></li>
-      <li><a href="#" routerLink="/bau-disfarce">Baú de Disfarces <span
-            class="material-symbols-outlined arrow"></span></a></li>
-      <li><a href="#" routerLink="/sucesso-compra">Carrinho<span
-            class="material-symbols-outlined arrow"></span></a></li>
-    </ul>
-  </nav>
+  <!-- CARRINHO LATERAL -->
+  @if (carrinhoAberto) {
+    <div class="carrinho-overlay"
+      (click)="abrirFecharCarrinho()">
 
-  <div class="meio">
+      <aside class="carrinho-lateral"
+        (click)="$event.stopPropagation()">
 
-    <!-- CONTEÚDO PRINCIPAL / TEXTO DE CHAMADA -->
-    <div class="hero-content">
-      <h1>Mistérios no mundo pet? <br><span>Nós resolvemos!</span> 🔎</h1>
-      <p>
-        A fofura do seu pet não é nenhum mistério! Venha garantir o estoque de
-        <strong>Biscoitos Scooby</strong> e petiscos irresistíveis que fariam qualquer um perder o medo de
-        fantasma,
-        para o seu parceiro de quatro patas.
-      </p>
+        <div class="carrinho-cabecalho">
+          <h2>Meu carrinho 🛒</h2>
+          <button type="button"
+            (click)="abrirFecharCarrinho()">×</button>
+        </div>
 
-      <!-- Botões de Ação (Call to Action) -->
-      <div class="hero-buttons">
-        <a class="btn-primary" routerLink="/biscoitos">Ver Ofertas Monstruosas 👻</a>
-        <a class="btn-secondary" (click)="servico()">Nossos Serviços 🚐</a>
+        @if (carrinho.length === 0) {
+          <p class="carrinho-vazio">
+            Seu carrinho ainda está vazio.
+          </p>
+        } @else {
+          <div class="carrinho-lista">
+
+            @for (produto of carrinho; track $index) {
+              <article class="item-carrinho">
+
+                <div>
+                  <h3>{{ produto.nome }}</h3>
+
+                  <p>
+                    {{ formatarPreco(produto.preco) }} por unidade
+                  </p>
+
+                  <!-- CONTROLE DE QUANTIDADE NO CARRINHO -->
+                  <div class="quantidade-carrinho">
+
+                    <button
+                      type="button"
+                      [disabled]="produto.quantidade <= 1"
+                      (click)="diminuirItemCarrinho($index)">
+                      −
+                    </button>
+
+                    <span>{{ produto.quantidade }}</span>
+
+                    <button
+                      type="button"
+                      (click)="aumentarItemCarrinho($index)">
+                      +
+                    </button>
+
+                  </div>
+
+                  <strong>
+                    {{ formatarPreco(produto.preco * produto.quantidade) }}
+                  </strong>
+                </div>
+
+                <button type="button"
+                  (click)="removerDoCarrinho($index)">
+                  Remover
+                </button>
+
+              </article>
+            }
+
+          </div>
+
+          <div class="carrinho-rodape">
+            <p>Quantidade de itens: {{ totalItens }}</p>
+
+            <strong>
+              Total: {{ formatarPreco(valorTotal) }}
+            </strong>
+          </div>
+        }
+
+      </aside>
+    </div>
+  }
+
+  <main>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="hero-tag">🐾 O mundo do seu pet começa aqui</span>
+
+        <h1>
+          Todo pet merece
+          <span>uma aventura!</span>
+        </h1>
+
+        <p>
+          Encontre rações, brinquedos, acessórios e tudo o que seu
+          melhor amigo precisa para viver momentos incríveis.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#produtos" class="btn-primary">
+            Conheça nossos produtos
+          </a>
+
+          <button class="btn-secondary" (click)="servico()">
+            Nossos serviços
+          </button>
+        </div>
       </div>
-    </div>
 
-    <!-- Sua imagem atual (pode ficar do lado direito usando Flexbox no CSS) -->
-    <!-- <div class="imagem">
-            <img src="Scooby-Doo.jpg" alt="Scooby-Doo assustado mas feliz">
-        </div> -->
-
-    <!-- <div id="carouselExampleFade" class="carousel slide carousel-fade carrosel" data-bs-ride="true">
-  <div class="carousel-inner">
-    <div class="carousel-item active" data-bs-interval="4000">
-      <img src="slide1.png" class="d-block w-100" alt="...">
-    </div>
-    <div class="carousel-item" data-bs-interval="4000">
-      <img src="slide2-1.png" class="d-block w-100" alt="...">
-    </div>
-    <div class="carousel-item" data-bs-interval="4000">
-      <img src="slide3-1.png" class="d-block w-100" alt="...">
-    </div>
-  </div>
-  
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
-</div> -->
-
-    <div id="carouselExampleRide" class="carousel slide carrosel carrosel-fade" data-bs-ride="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-item active" data-bs-interval="4000">
-          <img src="slide1.png" class="d-block w-100" alt="...">
-        </div>
-        <div class="carousel-item" data-bs-interval="4000">
-          <img src="slide2-1.png" class="d-block w-100" alt="...">
-        </div>
-        <div class="carousel-item" data-bs-interval="4000">
-          <img src="slide3-1.png" class="d-block w-100" alt="...">
-        </div>
+      <div class="hero-image">
+        <img src="/images/banner-scooby-shop.png"
+          alt="Cachorro e gato da Scooby Shop">
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleRide" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleRide" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
+    </section>
 
-  </div>
+    <!-- CATEGORIAS -->
+    <section class="categorias" id="produtos">
+      <div class="categorias-titulo">
+        <span>EXPLORE NOSSA LOJA</span>
+        <h2>Tudo para seu melhor amigo</h2>
+        <p>
+          Encontre produtos especiais para cada momento da vida do seu pet.
+        </p>
+      </div>
+
+      <div class="categorias-grid">
+
+        <button type="button" class="categoria-card"
+          [class.ativo]="categoriaSelecionada === 'Cachorros'"
+          (click)="filtrarCategoria('Cachorros')">
+          <img src="/images/categoria-cachorros.png" alt="Cachorro">
+          <h3>Cachorros</h3>
+          <p>Tudo para seu companheiro.</p>
+          <span>Explorar →</span>
+        </button>
+
+        <button type="button" class="categoria-card"
+          [class.ativo]="categoriaSelecionada === 'Gatos'"
+          (click)="filtrarCategoria('Gatos')">
+          <img src="/images/categoria-gatos.png" alt="Gato">
+          <h3>Gatos</h3>
+          <p>Carinho e cuidado para felinos.</p>
+          <span>Explorar →</span>
+        </button>
+
+        <button type="button" class="categoria-card"
+          [class.ativo]="categoriaSelecionada === 'Brinquedos'"
+          (click)="filtrarCategoria('Brinquedos')">
+          <img src="/images/categoria-brinquedos.png"
+            alt="Brinquedos para pets">
+          <h3>Brinquedos</h3>
+          <p>Diversão para todos os pets.</p>
+          <span>Explorar →</span>
+        </button>
+
+        <button type="button" class="categoria-card"
+          [class.ativo]="categoriaSelecionada === 'Higiene e cuidados'"
+          (click)="filtrarCategoria('Higiene e cuidados')">
+          <img src="/images/categoria-higiene.png"
+            alt="Produtos de higiene para pets">
+          <h3>Higiene e cuidados</h3>
+          <p>Bem-estar em todos os momentos.</p>
+          <span>Explorar →</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- PRODUTOS EM DESTAQUE -->
+    <section class="produtos" id="destaques">
+
+      <div class="produtos-titulo">
+        <span>NOSSOS QUERIDINHOS</span>
+        <h2>Produtos em destaque</h2>
+        <p>
+          Escolhemos alguns produtos especiais para seu melhor amigo.
+        </p>
+      </div>
+
+      <!-- CONTROLES DO CATÁLOGO -->
+      <div class="catalogo-controles">
+
+        <button type="button" (click)="limparFiltros()">
+          Mostrar todos
+        </button>
+
+        <input
+          type="text"
+          placeholder="Pesquisar produto..."
+          [value]="termoPesquisa"
+          (input)="termoPesquisa = $any($event.target).value">
+
+        @if (categoriaSelecionada !== 'Todos' || termoPesquisa.trim() !== '') {
+          <button type="button"
+            class="btn-limpar-filtros"
+            (click)="limparFiltros()">
+            Limpar filtros ✕
+          </button>
+        }
+
+      </div>
+
+      <div class="produtos-grid">
+
+        <!-- PRODUTO 1: RAÇÃO PARA CÃES -->
+        @if (mostrarProduto('Cachorros', 'Ração Premium para Cães')) {
+          <article class="produto-card">
+            <img src="/images/racao-cachorro.png" alt="Ração para cães">
+
+            <div class="produto-info">
+              <span class="produto-categoria">Cachorros</span>
+              <h3>Ração Premium para Cães</h3>
+              <p class="produto-preco">R$ 89,90</p>
+
+              <div class="seletor-quantidade">
+                <button type="button"
+                  (click)="diminuirQuantidade('racao')">-</button>
+                <span>{{ quantidadeRacao }}</span>
+                <button type="button"
+                  (click)="aumentarQuantidade('racao')">+</button>
+              </div>
+
+              <button type="button"
+                (click)="adicionarAoCarrinho('Ração Premium para Cães', 89.90, quantidadeRacao)">
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+        }
+
+        <!-- PRODUTO 2: BRINQUEDO -->
+        @if (mostrarProduto('Brinquedos', 'Brinquedo Interativo')) {
+          <article class="produto-card">
+            <img src="/images/brinquedo-gato.png"
+              alt="Brinquedo para gatos">
+
+            <div class="produto-info">
+              <span class="produto-categoria">Brinquedos</span>
+              <h3>Brinquedo Interativo</h3>
+              <p class="produto-preco">R$ 34,90</p>
+
+              <div class="seletor-quantidade">
+                <button type="button"
+                  (click)="diminuirQuantidade('brinquedo')">-</button>
+                <span>{{ quantidadeBrinquedo }}</span>
+                <button type="button"
+                  (click)="aumentarQuantidade('brinquedo')">+</button>
+              </div>
+
+              <button type="button"
+                (click)="adicionarAoCarrinho('Brinquedo Interativo', 34.90, quantidadeBrinquedo)">
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+        }
+
+        <!-- PRODUTO 3: COLEIRA -->
+        @if (mostrarProduto('Cachorros', 'Coleira Confortável')) {
+          <article class="produto-card">
+            <img src="/images/coleira-cachorro.png"
+              alt="Coleira para cães">
+
+            <div class="produto-info">
+              <span class="produto-categoria">Cachorros</span>
+              <h3>Coleira Confortável</h3>
+              <p class="produto-preco">R$ 49,90</p>
+
+              <div class="seletor-quantidade">
+                <button type="button"
+                  (click)="diminuirQuantidade('coleira')">-</button>
+                <span>{{ quantidadeColeira }}</span>
+                <button type="button"
+                  (click)="aumentarQuantidade('coleira')">+</button>
+              </div>
+
+              <button type="button"
+                (click)="adicionarAoCarrinho('Coleira Confortável', 49.90, quantidadeColeira)">
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+        }
+
+        <!-- PRODUTO 4: RAÇÃO PARA GATOS -->
+        @if (mostrarProduto('Gatos', 'Ração Especial para Gatos')) {
+          <article class="produto-card">
+            <img src="/images/racao-gato.png" alt="Ração para gatos">
+
+            <div class="produto-info">
+              <span class="produto-categoria">Gatos</span>
+              <h3>Ração Especial para Gatos</h3>
+              <p class="produto-preco">R$ 74,90</p>
+
+              <div class="seletor-quantidade">
+                <button type="button"
+                  (click)="diminuirQuantidade('racaoGato')">-</button>
+                <span>{{ quantidadeRacaoGato }}</span>
+                <button type="button"
+                  (click)="aumentarQuantidade('racaoGato')">+</button>
+              </div>
+
+              <button type="button"
+                (click)="adicionarAoCarrinho('Ração Especial para Gatos', 74.90, quantidadeRacaoGato)">
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+        }
+
+        <!-- PRODUTO 5: SHAMPOO -->
+        @if (mostrarProduto('Higiene e cuidados', 'Shampoo para pets')) {
+          <article class="produto-card">
+            <img src="/images/shampoo-pets.png"
+              alt="Shampoo para pets">
+
+            <div class="produto-info">
+              <span class="produto-categoria">Higiene e cuidados</span>
+              <h3>Shampoo para pets</h3>
+              <p class="produto-preco">R$ 29,90</p>
+
+              <div class="seletor-quantidade">
+                <button type="button"
+                  (click)="diminuirQuantidade('shampoo')">-</button>
+                <span>{{ quantidadeShampoo }}</span>
+                <button type="button"
+                  (click)="aumentarQuantidade('shampoo')">+</button>
+              </div>
+
+              <button type="button"
+                (click)="adicionarAoCarrinho('Shampoo para pets', 29.90, quantidadeShampoo)">
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+        }
+
+        <!-- PRODUTO 6: ESCOVA -->
+        @if (mostrarProduto('Higiene e cuidados', 'Escova para pelos')) {
+          <article class="produto-card">
+            <img src="/images/escova-pelos.png"
+              alt="Escova para pelos de pets">
+
+            <div class="produto-info">
+              <span class="produto-categoria">Higiene e cuidados</span>
+              <h3>Escova para pelos</h3>
+              <p class="produto-preco">R$ 24,90</p>
+
+              <div class="seletor-quantidade">
+                <button type="button"
+                  (click)="diminuirQuantidade('escova')">-</button>
+                <span>{{ quantidadeEscova }}</span>
+                <button type="button"
+                  (click)="aumentarQuantidade('escova')">+</button>
+              </div>
+
+              <button type="button"
+                (click)="adicionarAoCarrinho('Escova para pelos', 24.90, quantidadeEscova)">
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+        }
+
+        <!-- MENSAGEM QUANDO NÃO HOUVER RESULTADOS -->
+        @if (!temProdutosVisiveis()) {
+          <div class="produtos-vazio">
+            <h3>Nenhum produto encontrado 🐾</h3>
+            <p>
+              Não encontramos produtos com esse nome ou nessa categoria.
+              Tente pesquisar novamente!
+            </p>
+          </div>
+        }
+
+      </div>
+    </section>
+
+  </main>
+
   <app-rodape />
+
 </div>
-<router-outlet></router-outlet>

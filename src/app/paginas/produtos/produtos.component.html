@@ -1,0 +1,210 @@
+
+<section class="catalogo">
+
+  <!-- CABEÇALHO -->
+  <header class="catalogo-header">
+    <div>
+      <h1>Nossos produtos</h1>
+      <p>Encontre tudo para a aventura do seu pet!</p>
+    </div>
+
+    <button
+      class="botao-carrinho"
+      (click)="alternarCarrinho()"
+      title="Abrir carrinho"
+    >
+      🛒 Carrinho
+      <span>{{ totalItens }}</span>
+    </button>
+  </header>
+
+  <!-- FILTROS -->
+  <div class="filtros">
+    <input
+      type="text"
+      placeholder="Pesquisar produto..."
+      [(ngModel)]="termoPesquisa"
+    >
+
+    <select [(ngModel)]="categoriaSelecionada">
+      @for (categoria of categorias; track categoria) {
+        <option [value]="categoria">
+          {{ categoria }}
+        </option>
+      }
+    </select>
+
+    <button (click)="limparFiltros()">
+      Limpar filtros
+    </button>
+  </div>
+
+  <!-- LISTA DE PRODUTOS -->
+  <div class="produtos-grid">
+
+    @for (produto of produtosFiltrados; track produto.nome) {
+      <article class="produto-card">
+
+        <img
+          [src]="produto.imagem"
+          [alt]="produto.nome"
+        >
+
+        <h2>{{ produto.nome }}</h2>
+
+        <p class="produto-categoria">
+          {{ produto.categoria }}
+        </p>
+
+        <strong class="produto-preco">
+          {{ produto.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+        </strong>
+
+        <!-- SELETOR DE QUANTIDADE -->
+        <div class="seletor-quantidade">
+
+          <button
+            type="button"
+            (click)="diminuirQuantidadeProduto(produto.nome)"
+            aria-label="Diminuir quantidade"
+          >
+            −
+          </button>
+
+          <span>{{ quantidades[produto.nome] || 1 }}</span>
+
+          <button
+            type="button"
+            (click)="aumentarQuantidadeProduto(produto.nome)"
+            aria-label="Aumentar quantidade"
+          >
+            +
+          </button>
+
+        </div>
+
+        <!-- ADICIONAR AO CARRINHO -->
+        <button
+          class="botao-adicionar"
+          (click)="adicionarAoCarrinho(produto.nome, produto.preco)"
+        >
+          🛒 Adicionar ao carrinho
+        </button>
+
+      </article>
+    }
+
+    @if (produtosFiltrados.length === 0) {
+      <p class="sem-produtos">
+        Nenhum produto encontrado. Tente outra pesquisa!
+      </p>
+    }
+
+  </div>
+</section>
+
+<!-- PAINEL DO CARRINHO -->
+@if (carrinhoAberto) {
+  <div
+    class="carrinho-overlay"
+    (click)="alternarCarrinho()"
+  >
+
+    <div
+      class="carrinho-painel"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- CABEÇALHO DO CARRINHO -->
+      <div class="carrinho-topo">
+        <h2>🛒 Meu carrinho</h2>
+
+        <button
+          (click)="alternarCarrinho()"
+          aria-label="Fechar carrinho"
+        >
+          ✕
+        </button>
+      </div>
+
+      @if (carrinho.length === 0) {
+        <p class="carrinho-vazio">
+          Seu carrinho está vazio! 🐾
+        </p>
+      } @else {
+
+        <!-- PRODUTOS DO CARRINHO -->
+        @for (item of carrinho; track item.id; let i = $index) {
+          <div class="item-carrinho">
+
+            <div class="item-info">
+              <h3>{{ item.nome }}</h3>
+
+              <p>
+                {{ item.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                por unidade
+              </p>
+            </div>
+
+            <!-- CONTROLE DE QUANTIDADE DO CARRINHO -->
+            <div class="controle-quantidade">
+
+              <button
+                type="button"
+                (click)="diminuirQuantidade(i)"
+                aria-label="Diminuir quantidade"
+              >
+                −
+              </button>
+
+              <span>{{ item.quantidade ?? 1 }}</span>
+
+              <button
+                type="button"
+                (click)="aumentarQuantidade(i)"
+                aria-label="Aumentar quantidade"
+              >
+                +
+              </button>
+
+            </div>
+
+            <!-- REMOVER -->
+            <button
+              class="botao-remover"
+              (click)="removerProduto(i)"
+              title="Remover produto"
+              aria-label="Remover produto"
+            >
+              🗑️
+            </button>
+
+          </div>
+        }
+
+        <!-- TOTAL DA COMPRA -->
+        <div class="carrinho-total">
+
+          <p>
+            Quantidade de unidades:
+            <strong>{{ totalItens }}</strong>
+          </p>
+
+          <h3>
+            Total:
+            {{ valorTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </h3>
+
+          <button
+            class="botao-finalizar"
+            (click)="finalizarCompra()"
+          >
+            Finalizar compra
+          </button>
+
+        </div>
+      }
+
+    </div>
+  </div>
+}

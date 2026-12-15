@@ -1,5 +1,6 @@
+
 import { Component, Output, EventEmitter, inject } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms'; // 1. Adicionado o NgForm aqui 🧪
+import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../componentes/services/auth.service';
 
@@ -20,22 +21,31 @@ export class LoginComponent {
   usuarioDigitado = '';
   senhaDigitada = '';
 
-  // 2. Recebemos o formulário vindo lá do HTML
-  executarLogin(form: NgForm) {
-    
-    // 3. SE O FORMULÁRIO FOR INVÁLIDO (Checkbox desmarcado, por exemplo), TRAVA AQUI!
+  // CONTROLE DE VISIBILIDADE DA SENHA
+  mostrarSenha: boolean = false;
+
+  // ALTERNAR ENTRE MOSTRAR E OCULTAR
+  alternarSenha(): void {
+    this.mostrarSenha = !this.mostrarSenha;
+  }
+
+  // EXECUTAR LOGIN
+  executarLogin(form: NgForm): void {
+
     if (form.invalid) {
       alert('Você precisa aceitar os Termos de Uso e a Política de Privacidade para entrar na van! 🚐🐾');
-      return; // Interrompe a execução da função na hora
+      return;
     }
 
-    // 4. Se passou na validação, executa a sua lógica de login normalmente:
-    const sucesso = this.authService.login(this.usuarioDigitado, this.senhaDigitada);
+    const sucesso = this.authService.login(
+      this.usuarioDigitado,
+      this.senhaDigitada
+    );
 
     if (sucesso) {
       alert('Login efetuado com sucesso!');
-      this.fecharModal.emit(); 
-      this.router.navigate(['/biscoitos']); 
+      this.fecharModal.emit();
+      this.router.navigate(['/biscoitos']);
     } else {
       alert('Usuário ou senha incorretos!');
     }

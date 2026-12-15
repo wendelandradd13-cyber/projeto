@@ -1,20 +1,55 @@
-footer {
-  background-color: #FF9F1C;
-  border-top: 1px solid #f0f0f0;
-  padding: 20px 40px; 
-  display: flex;
-  justify-content: center; 
-  align-items: center;     
+
+.rodape {
   width: 100%;
-  
-  /* REMOVIDO: position: absolute, bottom e left */
-  /* ADICIONADO: Isso avisa o Flexbox para chutar o footer pro final */
-  margin-top: auto; 
+  background-color: #164E40;
+  color: #FFFFFF;
+  padding: 35px 20px;
+  text-align: center;
+  box-sizing: border-box;
 }
 
-footer .copyright {
+.rodape-conteudo h2 {
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: #FFFFFF;
+}
+
+.rodape-conteudo h2 span {
+  color: #D98245;
+}
+
+.rodape-conteudo > p:not(.copyright) {
+  color: #F7F3EA;
+  font-size: 14px;
+  margin: 0;
+}
+
+.rodape-linha {
+  width: 80%;
+  max-width: 500px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 22px auto;
+}
+
+.copyright {
+  color: #FFFFFF;
   font-size: 13px;
-  color: #fff;
-  text-align: center; 
-  margin: 0;          
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .rodape {
+    padding: 28px 15px;
+  }
+
+  .rodape-conteudo h2 {
+    font-size: 22px;
+  }
+
+  .copyright {
+    font-size: 12px;
+  }
 }

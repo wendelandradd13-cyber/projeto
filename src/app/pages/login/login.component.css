@@ -1,52 +1,76 @@
-/* Reset interno para garantir o comportamento correto dos tamanhos */
-.login-wrapper, .login-wrapper * {
+
+/* CONFIGURAÇÕES GERAIS */
+.login-wrapper,
+.login-wrapper * {
   box-sizing: border-box;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* O fundo escurecido e borrado que cobre a tela inteira */
+/* FUNDO DO MODAL */
 .login-wrapper {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(15, 23, 42, 0.6); /* Sombra escura sobre o site original */
-  backdrop-filter: blur(10px);       /* O desfoque mágico do fundo */
-  -webkit-backdrop-filter: blur(10px); /* Suporte para Safari */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 99999; /* Garante que fica na frente de qualquer menu ou banner */
+  z-index: 99999;
   padding: 20px;
+  overflow-y: auto;
 }
 
-/* O Card centralizado onde fica o formulário */
+/* CARTÃO DE LOGIN */
 .login-card {
-  background: #ffffff;
+  position: relative;
+  background: #F7F3EA;
   width: 100%;
   max-width: 440px;
   padding: 40px 30px;
-  border-radius: 24px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
   text-align: center;
-  animation: abrirCard 0.3s ease-out; /* Efeito suave de entrada */
+  animation: abrirCard 0.3s ease-out;
 }
 
-/* Animação para o formulário não aparecer do nada */
+/* ANIMAÇÃO */
 @keyframes abrirCard {
   from {
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* --- Títulos e Identidade Visual (Scooby-Doo) --- */
+/* BOTÃO FECHAR */
+.btn-fechar {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #164E40;
+  color: #FFFFFF;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
 
+.btn-fechar:hover {
+  background: #D98245;
+  transform: rotate(90deg);
+}
+
+/* IDENTIDADE SCOOBY SHOP */
 .login-inside {
   font-size: 2.2rem;
   font-weight: 800;
@@ -54,70 +78,103 @@
   letter-spacing: -0.5px;
 }
 
-.scooby-text { color: #ff7a00; } /* Laranja Scooby */
-.shop-text { color: #00b4d8; }   /* Azul Máquina do Mistério */
+.scooby-text {
+  color: #164E40;
+}
 
+.shop-text {
+  color: #D98245;
+}
+
+/* CABEÇALHO */
 .login-header h2 {
-  color: #1e293b;
+  color: #164E40;
   font-size: 1.5rem;
-  margin: 0 0 6px 0;
+  margin: 0 0 6px;
   font-weight: 700;
 }
 
 .login-header h3 {
-  color: #00b4d8;
+  color: #D98245;
   font-size: 1.1rem;
-  margin: 0 0 12px 0;
+  margin: 0 0 12px;
   font-weight: 600;
 }
 
 .login-header p {
-  color: #64748b;
+  color: #666666;
   font-size: 0.9rem;
-  line-height: 1.4;
-  margin: 0 0 25px 0;
+  line-height: 1.5;
+  margin: 0 0 25px;
 }
 
-/* --- Formulário e Campos de Entrada --- */
-
+/* FORMULÁRIO */
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Distância perfeita entre cada bloco */
+  gap: 20px;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
   text-align: left;
-  gap: 6px;
+  gap: 7px;
 }
 
 .input-group label {
-  color: #334155;
+  color: #333A36;
   font-size: 0.85rem;
   font-weight: 600;
 }
 
 .input-group input {
   width: 100%;
-  padding: 12px 16px;
-  border: 2px solid #cbd5e1;
-  border-radius: 12px;
+  padding: 13px 15px;
+  border: 1px solid #d8d2c5;
+  border-radius: 10px;
   font-size: 0.95rem;
-  color: #1e293b;
+  color: #333A36;
+  background: #FFFFFF;
   outline: none;
-  transition: all 0.2s ease;
+  transition: 0.2s ease;
 }
 
-/* Efeito luminoso azul ao clicar nos campos */
 .input-group input:focus {
-  border-color: #00b4d8;
-  box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.15);
+  border-color: #164E40;
+  box-shadow: 0 0 0 3px rgba(22, 78, 64, 0.12);
 }
 
-/* --- Caixa de Consentimento LGPD --- */
+/* CAMPO DE SENHA */
+.campo-senha {
+  position: relative;
+  width: 100%;
+}
 
+.campo-senha input {
+  padding-right: 85px;
+}
+
+/* BOTÃO MOSTRAR/OCULTAR SENHA */
+.btn-mostrar-senha {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #164E40;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-mostrar-senha:hover {
+  color: #D98245;
+}
+
+/* CONSENTIMENTO */
 .lgpd-consent {
   display: flex;
   align-items: flex-start;
@@ -129,64 +186,84 @@
   margin-top: 3px;
   width: 16px;
   height: 16px;
-  accent-color: #ff7a00; /* Deixa o checkmark laranja */
+  accent-color: #D98245;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .lgpd-consent label {
-  color: #64748b;
+  color: #666666;
   font-size: 0.8rem;
-  line-height: 1.4;
+  line-height: 1.5;
   cursor: pointer;
 }
 
 .lgpd-consent a {
-  color: #ff7a00;
+  color: #164E40;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .lgpd-consent a:hover {
+  color: #D98245;
   text-decoration: underline;
 }
 
-/* --- Botão "Entrar na Máquina do Mistério" --- */
+/* CADASTRO */
+.cadastro {
+  color: #666666;
+  font-size: 0.85rem;
+}
 
+.cadastro a {
+  color: #D98245;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cadastro a:hover {
+  text-decoration: underline;
+}
+
+/* BOTÃO ENTRAR */
 .btn-login {
   width: 100%;
-  background: #ff7a00;
-  color: #ffffff;
+  background: #D98245;
+  color: #FFFFFF;
   border: none;
   padding: 14px;
   font-size: 1rem;
   font-weight: 700;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(255, 122, 0, 0.2);
 }
 
-/* Efeito ao passar o mouse: o botão levanta e brilha */
 .btn-login:hover {
-  background: #e06b00;
+  background: #BD6B32;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(255, 122, 0, 0.3);
+  box-shadow: 0 6px 16px rgba(217, 130, 69, 0.25);
 }
 
-/* Efeito de clique */
 .btn-login:active {
   transform: translateY(0);
 }
 
-.fechar {
-  position: relative;
-  left: 50%;
-  border: none;
-  border-radius: 5px;
-  color: white;
-  background-color: red;
+/* RESPONSIVIDADE */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 40px 22px 25px;
+  }
+
+  .login-inside {
+    font-size: 1.9rem;
+  }
+
+  .login-header h2 {
+    font-size: 1.3rem;
+  }
 }
