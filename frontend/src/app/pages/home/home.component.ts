@@ -210,6 +210,7 @@ export class HomeComponent {
   carrinho: ItemCarrinho[] = [];
 
   carrinhoAberto: boolean = false;
+  confirmacaoCompraAberta = false;
 
   // ABRIR E FECHAR CARRINHO
   abrirFecharCarrinho(): void {
@@ -239,6 +240,21 @@ export class HomeComponent {
   // CALCULAR VALOR TOTAL
   get valorTotal(): number {
     return this.carrinhoService.valorTotal;
+  }
+
+  finalizarCompra(): void {
+    if (this.carrinho.length === 0) {
+      alert('Seu carrinho está vazio!');
+      return;
+    }
+
+    this.confirmacaoCompraAberta = true;
+  }
+
+  confirmarCompra(): void {
+    this.confirmacaoCompraAberta = false;
+    this.carrinhoAberto = false;
+    this.router.navigate(['/sucesso-compra']);
   }
 
   // ADICIONAR PRODUTO AO CARRINHO

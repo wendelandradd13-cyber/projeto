@@ -22,7 +22,8 @@ public class AuthController(ShopDb db, PasswordHasher<Account> hasher, TokenSett
  }
  [HttpPost("login")]
  public async Task<IActionResult> Login(LoginRequest r) {
-  var a=await db.Accounts.SingleOrDefaultAsync(x=>x.Email==r.Email.Trim().ToLowerInvariant());
+  var login=r.Email.Trim().ToLowerInvariant();
+  var a=await db.Accounts.SingleOrDefaultAsync(x=>x.Email==login||x.Name.ToLower()==login);
   if(a==null||hasher.VerifyHashedPassword(a,a.PasswordHash,r.Password)==PasswordVerificationResult.Failed)
    return Unauthorized(new{message="E-mail ou senha incorretos."});
   var expires=DateTime.UtcNow.AddHours(2);

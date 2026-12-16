@@ -116,10 +116,35 @@
             <strong>
               Total: {{ formatarPreco(valorTotal) }}
             </strong>
+
+            <button type="button" class="botao-finalizar-home" (click)="finalizarCompra()">
+              Finalizar compra
+            </button>
           </div>
         }
 
       </aside>
+    </div>
+  }
+
+  @if (confirmacaoCompraAberta) {
+    <div class="confirmacao-overlay" (click)="confirmacaoCompraAberta = false">
+      <section class="confirmacao-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmacao-home" (click)="$event.stopPropagation()">
+        <div class="confirmacao-icone">🛒</div>
+        <span class="confirmacao-kicker">REVISÃO DO PEDIDO</span>
+        <h2 id="titulo-confirmacao-home">Tudo certo para continuar?</h2>
+        <p>Confira o resumo antes de confirmar seu pedido para retirada.</p>
+        <div class="confirmacao-itens">
+          @for (produto of carrinho; track produto.id; let i = $index) {
+            <div class="confirmacao-item">
+              <div><strong>{{ produto.nome }}</strong><small>{{ formatarPreco(produto.preco) }} cada</small></div>
+              <div class="confirmacao-controles"><button type="button" (click)="diminuirItemCarrinho(i)" [disabled]="produto.quantidade <= 1">−</button><span>{{ produto.quantidade }}</span><button type="button" (click)="aumentarItemCarrinho(i)">+</button><button type="button" class="confirmacao-remover" (click)="removerDoCarrinho(i)" aria-label="Remover produto">Remover</button></div>
+            </div>
+          }
+        </div>
+        <div class="confirmacao-total"><span>{{ totalItens }} {{ totalItens === 1 ? 'item' : 'itens' }}</span><strong>{{ formatarPreco(valorTotal) }}</strong></div>
+        <div class="confirmacao-acoes"><button type="button" class="confirmacao-voltar" (click)="confirmacaoCompraAberta = false">Cancelar</button><button type="button" class="confirmacao-ok" [disabled]="!carrinho.length" (click)="confirmarCompra()">Confirmar pedido</button></div>
+      </section>
     </div>
   }
 

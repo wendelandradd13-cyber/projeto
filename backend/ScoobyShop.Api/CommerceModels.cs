@@ -24,4 +24,5 @@ public class OrderItem {
 }
 public record OrderLine([Required,MaxLength(120)] string Name,[Range(1,99)] int Quantity);
 public record OrderRequest([Required,MaxLength(80)] string RequestId,[Required,MinLength(1),MaxLength(50)] List<OrderLine> Items);
-public record ProductRequest([Range(1,10000000)] int PriceCents,[Range(0,100000)] int Stock,int Version);
+public record ProductRequest([Range(1,10000000)] int PriceCents,[Range(0,100000)] int Stock,int Version,[MaxLength(500)] string Image="");
+public record ProductCreateRequest([Required,MaxLength(120)] string Name,[Required,MaxLength(120)] string Category,[MaxLength(500)] string Image,[Range(1,10000000)] int PriceCents,[Range(0,100000)] int Stock);

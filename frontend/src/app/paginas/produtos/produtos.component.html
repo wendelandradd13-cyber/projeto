@@ -226,3 +226,24 @@
     </div>
   </div>
 }
+
+@if (confirmacaoCompraAberta) {
+  <div class="confirmacao-overlay" (click)="confirmacaoCompraAberta = false">
+    <section class="confirmacao-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmacao-produtos" (click)="$event.stopPropagation()">
+      <div class="confirmacao-icone">🛒</div>
+      <span class="confirmacao-kicker">REVISÃO DO PEDIDO</span>
+      <h2 id="titulo-confirmacao-produtos">Tudo certo para continuar?</h2>
+      <p>Confira o resumo antes de confirmar seu pedido para retirada.</p>
+      <div class="confirmacao-itens">
+        @for (item of carrinho; track item.id; let i = $index) {
+          <div class="confirmacao-item">
+            <div><strong>{{ item.nome }}</strong><small>{{ item.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }} cada</small></div>
+            <div class="confirmacao-controles"><button type="button" (click)="diminuirQuantidade(i)" [disabled]="item.quantidade <= 1">−</button><span>{{ item.quantidade }}</span><button type="button" (click)="aumentarQuantidade(i)">+</button><button type="button" class="confirmacao-remover" (click)="removerProduto(i)" aria-label="Remover produto">Remover</button></div>
+          </div>
+        }
+      </div>
+      <div class="confirmacao-total"><span>{{ totalItens }} {{ totalItens === 1 ? 'item' : 'itens' }}</span><strong>{{ valorTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></div>
+      <div class="confirmacao-acoes"><button type="button" class="confirmacao-voltar" (click)="confirmacaoCompraAberta = false">Cancelar</button><button type="button" class="confirmacao-ok" [disabled]="!carrinho.length" (click)="confirmarCompra()">Confirmar pedido</button></div>
+    </section>
+  </div>
+}

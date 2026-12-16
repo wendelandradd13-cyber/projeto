@@ -1,181 +1,32 @@
-/* Container que centraliza o card na tela */
-.sucesso-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 80vh;
-  padding: 20px;
-  background: #F7F3EA;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* O Card Principal da Máquina do Mistério */
-.sucesso-card {
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  padding: 40px;
-  max-width: 500px;
-  width: 100%;
-  text-align: center;
-  border-top: 8px solid #164E40;
-}
-
-/* Ícone animado no topo */
-.icon-sucesso {
-  font-size: 3rem;
-  margin-bottom: 15px;
-  animation: pular 1s ease infinite alternate;
-}
-
-@keyframes pular {
-  from { transform: translateY(0); }
-  to { transform: translateY(-10px); }
-}
-
-.sucesso-card h2 {
-  color: #164E40;
-  margin-bottom: 5px;
-  font-size: 1.8rem;
-}
-
-.sucesso-card h3 {
-  color: #245747;
-  margin-bottom: 15px;
-  font-size: 1.3rem;
-}
-
-.sucesso-card p {
-  color: #66736c;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-hr {
-  border: 0;
-  border-top: 2px dashed #e0e0e0;
-  margin: 25px 0;
-}
-
-.sucesso-card h4 {
-  color: #444444;
-  text-align: left;
-  margin-bottom: 15px;
-  font-size: 1.1rem;
-}
-
-/* Lista de Itens Comprados */
-.lista-itens {
-  background: #f4f7f3;
-  border-radius: 12px;
-  padding: 15px;
-  margin-bottom: 20px;
-}
-
-.item-linha {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid #eeeeee;
-  font-size: 0.95rem;
-  color: #444444;
-}
-
-.item-linha:last-child {
-  border-bottom: none;
-}
-
-/* Seção do Preço Total */
-.total-secao {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #333333;
-  padding: 0 5px;
-  margin-bottom: 30px;
-}
-
-.preco-total {
-  color: #C87945;
-  font-size: 1.4rem;
-}
-
-/* Botão para voltar a navegar */
-.btn-voltar {
-  background-color: #D98245;
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  font-size: 1rem;
-  font-weight: bold;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
-  width: 100%;
-}
-
-.btn-voltar:hover {
-  background-color: #bd6b32;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(255, 107, 107, 0.4);
-}
-
-/* Alinha o preço e a lixeira no lado direito */
-.item-acoes {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Botão pequeno de remover item */
-.btn-remover-item {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-size: 1.1rem;
-  padding: 4px;
-  transition: transform 0.2s;
-}
-
-.btn-remover-item:hover {
-  transform: scale(1.2);
-}
-
-/* Container para os botões inferiores ficarem bem alinhados */
-.grupo-botoes {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-}
-
-/* Botão Verde de Confirmar Compra */
-.btn-finalizar {
-  background-color: #164E40;
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  font-size: 1rem;
-  font-weight: bold;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(46, 196, 182, 0.3);
-  width: 100%;
-}
-
-.btn-finalizar:hover {
-  background-color: #245747;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(46, 196, 182, 0.4);
-}
-
-.carrinho-vazio {
-  color: #999999;
-  font-style: italic;
-  padding: 15px 0;
-}
+:host { display: block; }
+.sucesso-wrapper { display:flex; justify-content:center; align-items:center; min-height:calc(100vh - 90px); padding:48px 20px; background:#eef5f4; font-family:'Segoe UI',Tahoma,sans-serif; }
+.sucesso-card { position:relative; width:min(100%,540px); padding:36px clamp(22px,5vw,44px) 40px; overflow:hidden; text-align:center; background:#fffdf9; border:1px solid #dce9e5; border-radius:28px; box-shadow:0 24px 60px rgba(16,56,52,.13); }
+.sucesso-card::before { content:''; position:absolute; inset:0 0 auto; height:7px; background:#176b61; }
+.status-icon { display:grid; place-items:center; width:58px; height:58px; margin:0 auto 16px; color:#fffdf9; background:#176b61; border:7px solid #d7eeea; border-radius:50%; font-size:1.65rem; font-weight:800; }
+.eyebrow { color:#d8753d; font-size:.72rem; font-weight:800; letter-spacing:.16em; }
+.sucesso-card h2 { margin:8px 0 4px; color:#123f3c; font-size:clamp(1.65rem,4vw,2rem); }
+.sucesso-card h3 { margin:0 0 12px; color:#176b61; font-size:1.18rem; }
+.sucesso-card p { color:#637774; font-size:.94rem; line-height:1.55; }
+hr { margin:26px 0; border:0; border-top:1px dashed #cfe0dc; }
+.sucesso-card h4 { display:flex; justify-content:space-between; align-items:center; margin:0 2px 12px; color:#173f3d; text-align:left; font-size:1rem; }
+.sucesso-card h4 span { display:grid; place-items:center; min-width:25px; height:25px; color:#176b61; background:#e4f2ef; border-radius:50%; font-size:.78rem; }
+.lista-itens { margin-bottom:22px; padding:8px 16px; background:#f1f7f5; border:1px solid #e1eeea; border-radius:16px; }
+.item-linha { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 0; color:#315552; border-bottom:1px solid #dce9e5; font-size:.93rem; text-align:left; }
+.item-linha:last-child { border-bottom:0; }
+.item-acoes { display:flex; align-items:center; gap:12px; white-space:nowrap; }
+.item-acoes strong { color:#173f3d; }
+.btn-remover-item { padding:5px 0; color:#b55c3d; background:transparent; border:0; cursor:pointer; font-size:.8rem; font-weight:700; }
+.btn-remover-item:hover { color:#8d3c27; text-decoration:underline; }
+.total-secao { display:flex; justify-content:space-between; align-items:center; margin:8px 4px 28px; color:#173f3d; font-size:1.05rem; font-weight:800; }
+.preco-total { color:#d8753d; font-size:1.55rem; }
+.grupo-botoes { display:flex; flex-direction:column; gap:12px; width:100%; }
+.grupo-botoes p { margin:0 4px 4px; font-size:.82rem; }
+.btn-finalizar, .btn-voltar { width:100%; padding:14px 22px; border:0; border-radius:14px; color:white; cursor:pointer; font-size:.95rem; font-weight:800; transition:transform .2s,box-shadow .2s,background .2s; }
+.btn-finalizar { background:#176b61; box-shadow:0 8px 18px rgba(23,107,97,.22); }
+.btn-finalizar:hover { background:#0e554d; transform:translateY(-2px); box-shadow:0 11px 22px rgba(23,107,97,.28); }
+.btn-finalizar:disabled { opacity:.65; cursor:wait; transform:none; }
+.btn-voltar { background:#e58a4b; box-shadow:0 8px 18px rgba(216,117,61,.2); }
+.btn-voltar:hover { background:#c96c35; transform:translateY(-2px); }
+.mensagem-erro { padding:10px 12px; color:#9e3e35 !important; background:#fff0ed; border-radius:10px; }
+.carrinho-vazio { padding:15px 0; color:#839692 !important; font-style:italic; }
+@media (max-width:480px) { .sucesso-wrapper { min-height:100vh; padding:26px 14px; } .sucesso-card { padding:30px 18px; border-radius:22px; } .item-linha { align-items:flex-start; flex-direction:column; } .item-acoes { justify-content:space-between; width:100%; } }

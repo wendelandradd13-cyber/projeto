@@ -1,5 +1,7 @@
 <div class="sucesso-wrapper">
   <div class="sucesso-card">
+    <div class="status-icon" aria-hidden="true">✓</div>
+    <span class="eyebrow">QUASE LÁ</span>
     <h2>Resumo do pedido</h2>
     
     @if (compraFinalizada) {
@@ -11,9 +13,9 @@
     }
 
     <hr>
-    @if(erro){<p role="alert">{{erro}}</p>}
+    @if(erro){<p class="mensagem-erro" role="alert">{{erro}}</p>}
 
-    <h4>Itens no Carrinho:</h4>
+    <h4>Itens no carrinho <span>{{ produtosComprados.length }}</span></h4>
     <div class="lista-itens">
       @for (item of produtosComprados; track item.id) {
         <div class="item-linha">

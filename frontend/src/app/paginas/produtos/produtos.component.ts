@@ -32,6 +32,7 @@ export class ProdutosComponent implements OnDestroy {
   // CONTROLE DO CARRINHO
   carrinho: ItemCarrinho[] = [];
   carrinhoAberto = false;
+  confirmacaoCompraAberta = false;
 
   // QUANTIDADE INDIVIDUAL DE CADA PRODUTO
   quantidades: { [nome: string]: number } = {};
@@ -175,6 +176,12 @@ export class ProdutosComponent implements OnDestroy {
       return;
     }
 
+    this.confirmacaoCompraAberta = true;
+  }
+
+  confirmarCompra(): void {
+    this.confirmacaoCompraAberta = false;
+    this.carrinhoAberto = false;
     this.router.navigate(['/sucesso-compra']);
   }
 

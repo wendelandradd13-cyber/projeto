@@ -1,4 +1,23 @@
 <div class="portal">
+ <style>
+  .orders-card { padding: 28px; }
+  .section-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+  .section-heading h2 { margin:4px 0 0; }
+  .count-pill { display:grid; place-items:center; min-width:32px; height:32px; color:#176b61; background:#d7eeea; border-radius:50%; font-size:13px; font-weight:800; }
+  .orders-list { display:grid; gap:12px; }
+  .order-card { padding:16px; background:#f5f9f7; border:1px solid #dfebe7; border-radius:14px; }
+  .order-head, .order-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .order-head strong { display:block; color:#173f3d; }
+  .order-head small { display:block; margin-top:4px; color:#71847e; font-size:12px; }
+  .order-status { padding:6px 9px; color:#176b61; background:#d7eeea; border-radius:20px; font-size:11px; font-weight:800; }
+  .order-status.cancelled { color:#9e3e35; background:#fff0ed; }
+  .order-items { display:grid; gap:5px; margin:14px 0; padding:12px 0; color:#4d6862; border-top:1px solid #dfebe7; border-bottom:1px solid #dfebe7; font-size:13px; }
+  .order-foot > strong { color:#d8753d; font-size:18px; }
+  .order-foot button { padding:8px 11px; font-size:12px; }
+  .orders-empty { padding:28px 12px; color:#637774; text-align:center; }
+  .orders-empty span { font-size:30px; }.orders-empty p { margin:8px 0 3px; font-weight:700; }.orders-empty small { font-size:12px; }
+  @media (max-width:500px) { .orders-card { padding:18px; } .order-head { align-items:flex-start; flex-direction:column; } }
+ </style>
  <header><a routerLink="/" class="brand">Scooby<span>Shop</span> 🐾</a><nav aria-label="Navegação principal"><a routerLink="/">Início</a><a routerLink="/produtos">Produtos</a><a routerLink="/servicos">Serviços</a><button class="secondary" (click)="logout()">Sair</button></nav></header>
  <main>
   <div class="title"><div><p class="eyebrow">{{staff?'PAINEL DA EQUIPE':'ÁREA DO TUTOR'}}</p><h1>{{staff?'Cada cuidado, registrado.':'Seu pet em boas mãos.'}}</h1><p>{{staff?'Organize os atendimentos e mantenha os tutores informados.':'Acompanhe o atendimento, veja as fotos e converse com a equipe.'}}</p></div><span class="live" role="status">● {{connection}}</span></div>
@@ -6,10 +25,10 @@
   @if(notice){<p class="notice" role="status">{{notice}}</p>}
   @if(loading){<p role="status">Carregando seus dados…</p>}
   @if(!staff){
-   <div class="setup">
+   <div class="setup" style="gap:16px">
     <section class="card"><h2>Meus pets</h2>
-     @for(p of pets;track p.id){<div class="pet"><div><strong>{{p.name}}</strong><p>{{p.notes||'Sem observações'}}</p></div><div><button class="secondary" (click)="editPet(p)">Editar</button><button class="secondary" [disabled]="busy" (click)="deletePet(p)">Excluir</button></div></div>}
-     <form (ngSubmit)="savePet()"><h3>{{editingPet?'Editar pet':'Adicionar pet'}}</h3><label>Nome<input name="petName" [(ngModel)]="petName" maxlength="100" required></label><label>Cuidados e observações<textarea name="petNotes" [(ngModel)]="petNotes" maxlength="1000" placeholder="Alergias, sensibilidades ou cuidados importantes"></textarea></label><button [disabled]="busy||!petName.trim()">{{editingPet?'Salvar alterações':'Cadastrar pet'}}</button>@if(editingPet){<button type="button" class="secondary" (click)="cancelPet()">Cancelar</button>}</form>
+     @for(p of pets;track p.id){<div class="pet"><div><strong>{{p.name}}</strong><p>{{p.notes||'Sem observações'}}</p></div></div>}
+     @if(!editingPet){<form (ngSubmit)="savePet()"><h3>Adicionar pet</h3><label>Nome<input name="petName" [(ngModel)]="petName" maxlength="100" required></label><label>Cuidados e observações<textarea name="petNotes" [(ngModel)]="petNotes" maxlength="1000" placeholder="Alergias, sensibilidades ou cuidados importantes"></textarea></label><button [disabled]="busy||!petName.trim()">Cadastrar pet</button></form>}
     </section>
     <section class="card"><h2>Agendar um cuidado</h2><form (ngSubmit)="book()">
      <label>Pet<select name="pet" [(ngModel)]="petId" required>@for(p of pets;track p.id){<option [ngValue]="p.id">{{p.name}}</option>}</select></label>
@@ -19,7 +38,7 @@
     </form></section>
    </div>
   }
-  <div class="workspace">
+  <div class="workspace" style="gap:16px">
    <section class="card attendance"><h2>{{staff?'Atendimentos':'Meus atendimentos'}}</h2>
     <label>Buscar<input [(ngModel)]="search" placeholder="Pet, tutor ou serviço"></label>
     <label>Exibir<select [(ngModel)]="filter"><option value="active">Em andamento e agendados</option><option value="done">Concluídos e cancelados</option><option value="all">Todos</option></select></label>
@@ -51,8 +70,8 @@
     }@else{<div class="card empty"><span>🐾</span><h2>Acompanhe cada cuidado</h2><p>Selecione um atendimento para ver as etapas, fotos e mensagens.</p></div>}
    </section>
   </div>
- <section class="card orders-card" style="margin-top:24px"><h2>{{staff?'Pedidos da loja':'Meus pedidos'}}</h2>
- @for(o of orders;track o.id){<details class="mb-3"><summary>Pedido #{{o.id}} · {{o.totalCents/100 | currency:'BRL'}} · {{o.status}}</summary><p>{{o.createdAt | date:'dd/MM/yyyy HH:mm':'-0300'}}</p>@for(i of o.items;track i.id){<p>{{i.quantity}} × {{i.name}}</p>}@if(!o.status.startsWith('Cancelado')){<button type="button" class="secondary" (click)="cancelOrder(o)">Cancelar pedido</button>}</details>}@empty{<p>Nenhum pedido registrado.</p>}
+ <section class="card orders-card"><div class="section-heading"><div><p class="eyebrow">HISTÓRICO</p><h2>{{staff?'Pedidos da loja':'Meus pedidos'}}</h2></div><span class="count-pill">{{orders.length}}</span></div>
+ <div class="orders-list">@for(o of orders;track o.id){<article class="order-card"><div class="order-head"><div><strong>Pedido #{{o.id}}</strong><small>{{o.createdAt | date:'dd/MM/yyyy HH:mm':'-0300'}}</small></div><span class="order-status" [class.cancelled]="o.status.startsWith('Cancelado')">{{o.status}}</span></div><div class="order-items">@for(i of o.items;track i.id){<span>{{i.quantity}} × {{i.name}}</span>}</div><div class="order-foot"><strong>{{o.totalCents/100 | currency:'BRL'}}</strong>@if(!o.status.startsWith('Cancelado')){<button type="button" class="secondary" (click)="cancelOrder(o)">Cancelar pedido</button>}</div></article>}@empty{<div class="orders-empty"><span>🧾</span><p>Nenhum pedido registrado.</p><small>Seus pedidos aparecerão aqui após a confirmação.</small></div>}</div>
  </section>
  @if(false){<section class="card"><h2>Estoque e preços</h2><p>Preços informados em centavos. Exemplo: 2990 = R$ 29,90.</p>
  <details><summary>Editar catálogo</summary>@for(p of products;track p.id){<form (ngSubmit)="saveProduct(p)" class="pet"><strong>{{p.name}}</strong><label>Preço (centavos)<input type="number" name="price" [(ngModel)]="p.priceCents" min="1" max="10000000" required></label><label>Estoque<input type="number" name="stock" [(ngModel)]="p.stock" min="0" max="100000" required></label><button [disabled]="busy">Salvar</button></form>}</details></section>}
