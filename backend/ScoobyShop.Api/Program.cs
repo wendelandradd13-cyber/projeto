@@ -19,6 +19,10 @@ builder.Services.AddRateLimiter(o=>{
  o.AddPolicy("auth",c=>RateLimitPartition.GetFixedWindowLimiter(c.Connection.RemoteIpAddress?.ToString()??"unknown",_=>new FixedWindowRateLimiterOptions{PermitLimit=20,Window=TimeSpan.FromMinutes(1),QueueLimit=0}));
 });
 var shopConnection=builder.Configuration.GetConnectionString("Shop") ?? "Data Source=shop.db";
+if(shopConnection.StartsWith("postgres://",StringComparison.OrdinalIgnoreCase)||shopConnection.StartsWith("postgresql://",StringComparison.OrdinalIgnoreCase)) {
+ var uri=new Uri(shopConnection); var credentials=uri.UserInfo.Split(':',2);
+ shopConnection=new Npgsql.NpgsqlConnectionStringBuilder { Host=uri.Host, Port=uri.Port>0?uri.Port:5432, Database=uri.AbsolutePath.Trim('/'), Username=Uri.UnescapeDataString(credentials[0]), Password=credentials.Length>1?Uri.UnescapeDataString(credentials[1]):"", SslMode=Npgsql.SslMode.Require }.ConnectionString;
+}
 builder.Services.AddDbContext<ShopDb>(o=>{
  if(shopConnection.StartsWith("Host=",StringComparison.OrdinalIgnoreCase)||shopConnection.StartsWith("postgres",StringComparison.OrdinalIgnoreCase))o.UseNpgsql(shopConnection);
  else o.UseSqlite(shopConnection);
