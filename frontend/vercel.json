@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://scooby-shop-api.onrender.com/api/:path*" },
+    { "source": "/hubs/:path*", "destination": "https://scooby-shop-api.onrender.com/hubs/:path*" }
+  ]
+}
