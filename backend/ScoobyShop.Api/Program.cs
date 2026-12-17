@@ -18,7 +18,11 @@ builder.Services.AddRateLimiter(o=>{
  o.RejectionStatusCode=429;
  o.AddPolicy("auth",c=>RateLimitPartition.GetFixedWindowLimiter(c.Connection.RemoteIpAddress?.ToString()??"unknown",_=>new FixedWindowRateLimiterOptions{PermitLimit=20,Window=TimeSpan.FromMinutes(1),QueueLimit=0}));
 });
-builder.Services.AddDbContext<ShopDb>(o=>o.UseSqlite(builder.Configuration.GetConnectionString("Shop") ?? "Data Source=shop.db"));
+var shopConnection=builder.Configuration.GetConnectionString("Shop") ?? "Data Source=shop.db";
+builder.Services.AddDbContext<ShopDb>(o=>{
+ if(shopConnection.StartsWith("Host=",StringComparison.OrdinalIgnoreCase)||shopConnection.StartsWith("postgres",StringComparison.OrdinalIgnoreCase))o.UseNpgsql(shopConnection);
+ else o.UseSqlite(shopConnection);
+});
 builder.Services.AddScoped<PasswordHasher<Account>>();
 var key = builder.Configuration["Jwt:Key"];
 if (string.IsNullOrEmpty(key)) {
