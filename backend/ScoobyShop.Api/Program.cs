@@ -24,6 +24,7 @@ if(shopConnection.StartsWith("postgres://",StringComparison.OrdinalIgnoreCase)||
  shopConnection=new Npgsql.NpgsqlConnectionStringBuilder { Host=uri.Host, Port=uri.Port>0?uri.Port:5432, Database=uri.AbsolutePath.Trim('/'), Username=Uri.UnescapeDataString(credentials[0]), Password=credentials.Length>1?Uri.UnescapeDataString(credentials[1]):"", SslMode=Npgsql.SslMode.Require }.ConnectionString;
 }
 builder.Services.AddDbContext<ShopDb>(o=>{
+ o.ConfigureWarnings(w=>w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
  if(shopConnection.StartsWith("Host=",StringComparison.OrdinalIgnoreCase)||shopConnection.StartsWith("postgres",StringComparison.OrdinalIgnoreCase))o.UseNpgsql(shopConnection);
  else o.UseSqlite(shopConnection);
 });
