@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using ScoobyShop.Api;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
+builder.Services.AddHttpClient("MercadoPago", client => client.BaseAddress = new Uri("https://api.mercadopago.com/"));
 builder.Services.AddOpenApi();
 builder.Services.AddSignalR();
 builder.Services.AddProblemDetails();

@@ -93,4 +93,5 @@ public record VersionRequest(int Version);
 public record ForgotPasswordRequest([Required,EmailAddress,MaxLength(200)] string Email);
 public record ResetPasswordRequest([Required,MaxLength(200)] string Token,[Required,MinLength(6),MaxLength(128)] string Password);
 public record ChangePasswordRequest([Required,MaxLength(128)] string CurrentPassword,[Required,MinLength(6),MaxLength(128)] string Password);
+public record PaymentRequest(int OrderId);
 

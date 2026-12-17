@@ -61,7 +61,9 @@ export class SucessoCompraComponent implements OnInit {
     this.erro='';this.enviando=true;
     try{
       const order=await this.auth.request<{id:number;totalCents:number}>('/pedidos',{method:'POST',body:JSON.stringify({requestId:this.requestId,items:this.produtosComprados.map(p=>({name:p.nome,quantity:p.quantidade||1}))})});
-      this.pedidoId=order.id;this.totalDaCompra=order.totalCents/100;this.compraFinalizada=true;this.carrinhoService.limparCarrinho();
+      this.pedidoId=order.id;this.totalDaCompra=order.totalCents/100;
+      const payment=await this.auth.request<{initPoint:string}>('/pagamentos/mercadopago',{method:'POST',body:JSON.stringify({orderId:order.id})});
+      window.location.href=payment.initPoint;
     }catch(e){this.erro=(e as Error).message;}finally{this.enviando=false;}
   }
 

@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 namespace ScoobyShop.Api.Controllers;
 [ApiController,Route("api"),Authorize]
 public class CommerceController(ShopDb db):ControllerBase {
@@ -44,5 +46,14 @@ public class CommerceController(ShopDb db):ControllerBase {
   order.TotalCents=(int)total;db.Orders.Add(order);
   try{await db.SaveChangesAsync();}catch(DbUpdateException){return Conflict(new{message="Estoque ou pedido alterado. Atualize o carrinho antes de tentar novamente."});}
   return Ok(order);
+ }
+ [HttpPost("pagamentos/mercadopago")]
+ public async Task<IActionResult> CreateMercadoPagoPayment(PaymentRequest request, IHttpClientFactory clients, IConfiguration config) {
+  var order=await db.Orders.Include(o=>o.Items).SingleOrDefaultAsync(o=>o.Id==request.OrderId&&o.OwnerId==UserId); if(order==null)return NotFound();
+  var token=config["MercadoPago:AccessToken"]; if(string.IsNullOrWhiteSpace(token))return Problem("Mercado Pago não está configurado.",statusCode:503);
+  var client=clients.CreateClient("MercadoPago"); client.DefaultRequestHeaders.Authorization=new AuthenticationHeaderValue("Bearer",token);
+  var payload=new {items=order.Items.Select(i=>new{title=i.Name,quantity=i.Quantity,currency_id="BRL",unit_price=i.PriceCents/100m}),external_reference=order.Id.ToString()};
+  var response=await client.PostAsJsonAsync("checkout/preferences",payload); if(!response.IsSuccessStatusCode){var detail=await response.Content.ReadAsStringAsync();return StatusCode((int)response.StatusCode,new{message="Mercado Pago recusou a preferência.",detail});}
+  var json=await response.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>(); return Ok(new{preferenceId=json.GetProperty("id").GetString(),initPoint=json.GetProperty("init_point").GetString()});
  }
 }
