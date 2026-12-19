@@ -27,7 +27,7 @@
   @if(!staff){
    <div class="setup" style="gap:16px">
     <section class="card"><h2>Meus pets</h2>
-     @for(p of pets;track p.id){<div class="pet"><div><strong>{{p.name}}</strong><p>{{p.notes||'Sem observações'}}</p></div></div>}
+     @for(p of pets;track p.id){<div class="pet"><div><strong>{{p.name}}</strong><p>{{p.notes||'Sem observações'}}</p></div><div class="actions"><button type="button" class="secondary" (click)="editPet(p)">Editar</button><button type="button" (click)="deletePet(p)">Excluir</button></div></div>}
      @if(!editingPet){<form (ngSubmit)="savePet()"><h3>Adicionar pet</h3><label>Nome<input name="petName" [(ngModel)]="petName" maxlength="100" required></label><label>Cuidados e observações<textarea name="petNotes" [(ngModel)]="petNotes" maxlength="1000" placeholder="Alergias, sensibilidades ou cuidados importantes"></textarea></label><button [disabled]="busy||!petName.trim()">Cadastrar pet</button></form>}
     </section>
     <section class="card"><h2>Agendar um cuidado</h2><form (ngSubmit)="book()">
