@@ -18,8 +18,10 @@ builder.Services.AddRateLimiter(o=>{
  o.RejectionStatusCode=429;
  o.AddPolicy("auth",c=>RateLimitPartition.GetFixedWindowLimiter(c.Connection.RemoteIpAddress?.ToString()??"unknown",_=>new FixedWindowRateLimiterOptions{PermitLimit=20,Window=TimeSpan.FromMinutes(1),QueueLimit=0}));
 });
-var shopConnection=builder.Configuration.GetConnectionString("Shop") ?? "Data Source=shop.db";
-if(shopConnection.StartsWith("postgres://",StringComparison.OrdinalIgnoreCase)||shopConnection.StartsWith("postgresql://",StringComparison.OrdinalIgnoreCase)) {
+var configuredShopConnection=builder.Configuration.GetConnectionString("Shop") ?? builder.Configuration["DATABASE_URL"];
+var usingPostgres=!string.IsNullOrWhiteSpace(configuredShopConnection) && (configuredShopConnection.StartsWith("postgres://",StringComparison.OrdinalIgnoreCase)||configuredShopConnection.StartsWith("postgresql://",StringComparison.OrdinalIgnoreCase));
+var shopConnection=configuredShopConnection ?? "Data Source=shop.db";
+if(usingPostgres) {
  var uri=new Uri(shopConnection); var credentials=uri.UserInfo.Split(':',2);
  shopConnection=new Npgsql.NpgsqlConnectionStringBuilder { Host=uri.Host, Port=uri.Port>0?uri.Port:5432, Database=uri.AbsolutePath.Trim('/'), Username=Uri.UnescapeDataString(credentials[0]), Password=credentials.Length>1?Uri.UnescapeDataString(credentials[1]):"", SslMode=Npgsql.SslMode.Require }.ConnectionString;
 }
@@ -77,7 +79,8 @@ app.Map("/api/{**path}",()=>Results.NotFound());
 app.MapFallbackToFile("index.csr.html");
 using(var scope=app.Services.CreateScope()) {
  var db=scope.ServiceProvider.GetRequiredService<ShopDb>();
- await db.Database.MigrateAsync();
+ if(usingPostgres) await db.Database.MigrateAsync();
+ else await db.Database.EnsureCreatedAsync();
  if(!await db.Products.AnyAsync()) {
   var products=System.Text.Json.JsonSerializer.Deserialize<List<Product>>(await File.ReadAllTextAsync(Path.Combine(builder.Environment.ContentRootPath,"catalog.json")),new System.Text.Json.JsonSerializerOptions{PropertyNameCaseInsensitive=true})!;
   db.Products.AddRange(products);await db.SaveChangesAsync();

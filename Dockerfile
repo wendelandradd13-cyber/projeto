@@ -18,7 +18,6 @@ COPY --from=backend /out .
 COPY --from=frontend /src/dist/meu-primeiro-app/browser ./wwwroot
 RUN mkdir -p /data && chown app:app /data
 ENV ASPNETCORE_URLS=http://+:8080
-ENV ConnectionStrings__Shop="Data Source=/data/shop.db"
 ENV ASPNETCORE_ENVIRONMENT=Production
 USER app
 EXPOSE 8080
