@@ -113,7 +113,7 @@ namespace ScoobyShop.Api.Migrations
 
                     b.HasIndex("ScheduledAt")
                         .IsUnique()
-                        .HasFilter("\"Cancelled\" = 0");
+                    .HasFilter("\"Cancelled\" = false");
 
                     b.HasIndex("ServiceId");
 

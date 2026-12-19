@@ -250,7 +250,7 @@ namespace ScoobyShop.Api.Migrations
                 table: "Appointments",
                 column: "ScheduledAt",
                 unique: true,
-                filter: "\"Cancelled\" = 0");
+                    filter: "\"Cancelled\" = false");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Appointments_ServiceId",

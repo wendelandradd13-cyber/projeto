@@ -71,7 +71,7 @@ public class ShopDb(DbContextOptions<ShopDb> options) : DbContext(options) {
   b.Entity<Pet>().HasOne(x=>x.Owner).WithMany().HasForeignKey(x=>x.OwnerId).OnDelete(DeleteBehavior.Restrict);
   b.Entity<Appointment>().HasOne(x=>x.Pet).WithMany().HasForeignKey(x=>x.PetId).OnDelete(DeleteBehavior.Restrict);
   b.Entity<Appointment>().HasOne(x=>x.Service).WithMany().HasForeignKey(x=>x.ServiceId).OnDelete(DeleteBehavior.Restrict);
-  b.Entity<Appointment>().HasIndex(x=>x.ScheduledAt).IsUnique().HasFilter("\"Cancelled\" = 0");
+        b.Entity<Appointment>().HasIndex(x=>x.ScheduledAt).IsUnique().HasFilter("\"Cancelled\" = false");
   b.Entity<Appointment>().HasMany(x=>x.History).WithOne().HasForeignKey(x=>x.AppointmentId);
   b.Entity<Appointment>().HasMany(x=>x.Messages).WithOne().HasForeignKey(x=>x.AppointmentId);
   b.Entity<Appointment>().HasMany(x=>x.Photos).WithOne().HasForeignKey(x=>x.AppointmentId);
